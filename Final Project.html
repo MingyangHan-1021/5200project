@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>50 Years of Terror</title>
+  <style>
+    :root {
+      --primary: #4A90D9;
+      --primary-light: #7EB6FF;
+      --primary-dark: #2B5C8A;
+      --danger: #D72638;
+      --danger-light: #E85D6C;
+      --secondary: #F4A236;
+      --success: #2EA043;
+      --muted: #7D8590;
+      --bg: #0D1117;
+      --surface: #161B22;
+      --text: #E6EDF3;
+      --text-muted: #7D8590;
+      --border: #30363D;
+      --font: 'Georgia', serif;
+      --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .hero h1 span {
+      color: var(--danger);
+    }
+
+    .hero .subtitle {
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-top: 1rem;
+    }
+
+    .hero .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 0.4;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    .act-header {
+      height: 60vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+    }
+
+    .act-header .act-label {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+    }
+
+    .act-header h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      max-width: 700px;
+      line-height: 1.3;
+    }
+
+    .act-header .act-years {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-top: 0.8rem;
+    }
+
+    .section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .section .hypothesis {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+
+    .chart-container {
+      width: 100%;
+      margin: 2rem 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .chart-container iframe {
+      width: 100%;
+      height: 500px;
+      border: none;
+      display: block;
+    }
+
+    .finding {
+      margin-top: 2rem;
+      padding: 1.5rem 2rem;
+      border-left: 3px solid var(--danger);
+      background: rgba(215, 38, 56, 0.05);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .finding .finding-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--danger);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+
+    .finding p {
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .act-placeholder {
+      height: 40vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 2px dashed var(--border);
+      margin: 4rem 2rem;
+      border-radius: 12px;
+    }
+
+    .act-placeholder .act-label {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 0.5rem;
+    }
+
+    .act-placeholder h2 {
+      color: var(--muted);
+      font-size: 1.8rem;
+    }
+
+    .closing {
+      height: 60vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .closing h2 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      max-width: 700px;
+      margin-bottom: 1rem;
+    }
+
+    .closing p {
+      color: var(--text-muted);
+      max-width: 600px;
+      font-size: 1.1rem;
+    }
+
+    .newspaper-clipping {
+      background: #F5F0E8;
+      color: #1a1a1a;
+      padding: 2.5rem 3rem;
+      border-radius: 2px;
+      margin-bottom: 2.5rem;
+      position: relative;
+      box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.4);
+      transform: rotate(-0.5deg);
+    }
+
+    .newspaper-masthead {
+      font-family: 'Times New Roman', serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 6px;
+      color: #666;
+      border-bottom: 2px solid #1a1a1a;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .newspaper-date {
+      font-family: 'Times New Roman', serif;
+      font-size: 0.8rem;
+      color: #888;
+      margin-bottom: 1rem;
+    }
+
+    .newspaper-headline {
+      font-family: 'Times New Roman', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #1a1a1a;
+      margin-bottom: 0.8rem;
+    }
+
+    .newspaper-subhead {
+      font-family: 'Times New Roman', serif;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      color: #333;
+      border-top: 1px solid #ccc;
+      padding-top: 0.8rem;
+    }
+
+    .newspaper-source {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #999;
+      margin-top: 1rem;
+      font-style: italic;
+    }
+
+    .opening-text {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.9;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: var(--border);
+      margin: 4rem auto;
+    }
+
+    .pull-quote {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+      padding: 3rem 2rem;
+      margin: 2rem 0;
+      line-height: 1.3;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- HERO -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="hero">
+    <h1>50 Years of <span>Terror</span></h1>
+    <p class="subtitle">A data-driven narrative through five decades of global terrorism, from the first hijackings of
+      1970 to the fragmented violence of 2021.</p>
+    <div class="scroll-hint">Scroll to begin</div>
+  </div>
+
+  <div class="section" style="max-width: 800px; margin: 0 auto; padding: 4rem 2rem;">
+    <p class="opening-text">Terrorism is the threat or actual use of illegal force by a non-state actor to achieve a
+      political, economic, religious, or social goal through fear, coercion, or intimidation. We visit four
+      acts defined by the data itself. Over five decades, tactics changed,
+      geography moved, organizations rose and fell, yet certain patterns remained consistent.
+    </p>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- ACT I: THE BIRTH OF MODERN TERRORISM -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="act-header">
+    <div class="act-label">Act I</div>
+    <h2>The Birth of Modern Terrorism</h2>
+    <p class="act-years">1970 – 1989</p>
+  </div>
+
+  <!-- Act I Opening: Munich -->
+  <div class="section">
+    <div class="newspaper-clipping">
+      <img src="images/munich_1972_2.gif"
+        alt="Deseret News front page, September 5, 1972 — Arab Gunmen Kill Israeli, Hold Hostages In Munich"
+        style="width:100%; border-radius:2px; margin-bottom:1.5rem; filter: grayscale(20%) contrast(1.05);">
+      <div class="newspaper-source">The New York Times, September 6, 1972. Front page. Via NYT "On This Day" Archive
+        (archive.nytimes.com).</div>
+    </div>
+
+    <p class="opening-text">Before Munich, political violence was local news, buried in back pages. After it, terrorism
+      became a global performance.</p>
+
+    <p class="opening-text">The attack itself was crude and chaotic. Militants from Black September scaled the Olympic
+      Village fence at 4:30 AM, took eleven Israeli athletes hostage, and triggered a botched rescue that left all nine
+      remaining hostages dead. But the killers achieved something no manifesto ever could: they put terrorism on every
+      television screen on the planet.</p>
+
+    <p class="opening-text">Within two years, the number of active international terrorist groups more than quadrupled —
+      from 11 to over 50. The lesson of Munich was clear: if properly staged, violence could command the world's
+      attention.</p>
+
+    <p class="opening-text">The two decades that followed would prove just how quickly the world's most dangerous actors
+      learned to exploit that stage. Cold War proxy conflicts armed and trained a generation of militant groups across
+      three continents.</p>
+
+    <p class="opening-text">The numbers started small — fewer than 500 recorded incidents in 1970. By 1989, that figure
+      had grown eightfold.</p>
+
+    <p class="opening-text"
+      style="font-size: 1.3rem; color: var(--text); font-style: italic; border-left: 3px solid var(--primary); padding-left: 1.5rem; margin: 2rem 0;">
+      This is the story of how it started.</p>
+  </div>
+
+  <!-- 1.1 Frequency -->
+  <div class="section">
+    <div class="chart-container">
+      <iframe src="charts/act1_1_freq.html"></iframe>
+    </div>
+
+    <p class="hypothesis">From 1970 to 1989, the numbers tell a story the headlines couldn't. Does the violence follow a
+      pattern or is it chaos?</p>
+
+    <p class="hypothesis">If attacks rise and fall in cycles, the violence was organized, groups striking when
+      conditions were right, pulling back under pressure, then striking again. If the timeline is erratic, it points to
+      something more scattered: opportunistic strikes, no rhythm at all.</p>
+
+    <div class="pull-quote">The early period was a pattern taking shape, not falling apart</div>
+    <p class="opening-text">Each wave took years to build. This wasn't reactive violence triggered by headlines. It was
+      structural: groups forming, recruiting, arming, and escalating on a rhythm tied to how movements grow.</p>
+    <p class="opening-text">By 1989, the machine was running at full speed. The question was no longer whether terrorism
+      would continue, but what it would become next.</p>
+    <p style="font-size: 1.4rem; color: var(--text); margin-top: 3rem; margin-bottom: 0;">The machine was scaling.
+      Scaling <em style="color: var(--secondary);">how?</em></p>
+  </div>
+
+  <!-- <div class="divider"></div>
+
+1.2 Decade comparison
+<div class="section">
+  <h3>Has the frequency of attacks changed decade by decade starting from the 1970s?</h3>
+  <p class="hypothesis">The previous finding showed two waves within 1970–1989. But how sharp is the break between decades — and does each ten-year period represent a meaningfully different era of violence?</p>
+  <p class="hypothesis">A decade-by-decade view strips away year-to-year noise and forces a simpler question: is terrorism getting worse at a generational scale, or are the spikes we see just fluctuations around a stable baseline?</p>
+
+  <div class="chart-container">
+    <iframe src="charts/act1_2_decade.html"></iframe>
+  </div>
+
+  <div class="finding">
+    <div class="finding-label">Finding</div>
+    <p>The decade break is stark. The 1970s started below 1,000 attacks per year and only crossed 2,000 in 1979. The 1980s never fell below that threshold — and ended at over 4,000 in 1989.</p>
+    <p>This is not fluctuation around a stable baseline. Each decade represents a fundamentally higher floor. The 1980s didn't just have more bad years — its worst years kept getting worse, and its quietest years were still busier than the 1970s peak.</p>
+    <p>Terrorism in this period was not cycling. It was compounding.</p>
+  </div>
+</div>
+
+<div class="divider"></div> -->
+
+  <!-- 1.3 Attack types -->
+  <div class="section">
+    <p class="opening-text">Behind every attack is a choice. The method reveals something about the attacker's goal,
+      capability, and intended audience. A bomb says something different from an assassination. A hijacking demands a
+      different kind of organization than an armed assault.</p>
+    <p class="opening-text">So what did terrorists in this era choose?</p>
+
+    <div class="chart-container">
+      <iframe src="charts/act1_3_attack_types.html"></iframe>
+    </div>
+
+    <div class="pull-quote">Nearly half of all attacks were bombs. The weapon of choice was cheap, deniable, and
+      scalable.</div>
+    <p class="opening-text">Bombs don't require the attacker to be present. In an era before widespread surveillance,
+      they were nearly impossible to trace. For groups operating in the 1970s and 1980s, the bomb wasn't just a weapon,
+      it was a rational choice.</p>
+    <p class="opening-text">Assassination and armed assault tell a different story. These tactics point to groups with
+      specific enemies: political figures, military personnel, symbols of state power.</p>
+
+    <p style="font-size: 1.4rem; color: var(--text); margin-top: 3rem; margin-bottom: 0;">Bombs were the weapon of
+      choice. At what <em style="color: var(--danger);">cost?</em></p>
+
+  </div>
+
+  <!-- <div class="divider"></div> -->
+
+  <!-- 1.4 Casualties -->
+  <div class="section">
+    <p class="opening-text">More attacks should mean more deaths. But the relationship between volume and lethality is
+      rarely linear</p>
+
+    <div class="chart-container">
+      <iframe src="charts/act1_4_casualties.html" style="height:300px;"></iframe>
+    </div>
+
+    <div class="pull-quote">Casualties were distributed unevenly across the globe.</div>
+    <p class="opening-text">The machine wasn't just scaling in frequency. It was learning to kill.</p>
+    <p style="font-size: 1.4rem; color: var(--text); margin-top: 3rem; margin-bottom: 0;"><em
+        style="color: var(--primary);">Where?</em></p>
+  </div>
+
+  <!-- <div class="divider"></div> -->
+
+  <!-- 1.5 Map -->
+  <div class="section">
+    <p class="opening-text">The Cold War assumption was simple: terrorism was a Western problem. Europe and Latin
+      America, ideological wars fought with car bombs and manifestos.</p>
+
+    <div class="chart-container">
+      <iframe src="charts/act1_map.html" style="height:600px;"></iframe>
+    </div>
+
+    <div class="pull-quote">Even in its earliest years, terrorism spanned continents.</div>
+
+    <p class="opening-text">Europe and Latin America were indeed hotspots. But the heat map reveals an equally intense
+      arc stretching from the Middle East through South Asia into Southeast Asia, a geography that would dominate the
+      next three decades.</p>
+    <p class="opening-text">The seeds of what came next were already in the ground.</p>
+    <p style="font-size: 1.4rem; color: var(--text); margin-top: 3rem; margin-bottom: 0;">Different regions. Different
+      <em style="color: var(--secondary);">wars.</em>
+    </p>
+  </div>
+
+  <!-- <div class="divider"></div> -->
+
+  <!-- 1.6 Sankey -->
+  <div class="section">
+    <p class="opening-text">The map showed where. But did every region fight the same way — or did geography shape the
+      violence itself?</p>
+
+    <div class="chart-container">
+      <iframe src="charts/act1_extended_sankey.html" style="height:600px;"></iframe>
+    </div>
+
+    <div class="pull-quote">Europe drew the attention, but Latin America bore the cost.</div>
+
+    <div style="max-width: 1200px; margin: 2rem auto; padding: 0 2rem;">
+      <div class="newspaper-clipping" style="padding: 3.5rem 4rem;">
+        <img src="images/contras_1987.jpg" alt="Contra fighters taking a smoke break, El Serrano, Nicaragua, 1987"
+          style="width:100%; border-radius:2px; filter: grayscale(30%) contrast(1.05); margin-bottom: 0.8rem;">
+        <div class="newspaper-source">Contra fighters, El Serrano, Nicaragua, 1987. Via Wikimedia Commons.</div>
+
+        <img src="images/cia_nicaragua.png" alt="CIA declassified document on Nicaragua"
+          style="width:100%; border-radius:2px; margin-top: 2rem; margin-bottom: 0.8rem;">
+        <div class="newspaper-source">Source: <a
+            href="https://www.cia.gov/readingroom/docs/CIA-RDP90-00965R000403490001-4.pdf" target="_blank"
+            style="color: var(--primary); text-decoration: underline;">CIA Reading Room, declassified document
+            CIA-RDP90-00965R000403490001-4</a></div>
+      </div>
+    </div>
+
+    <p class="opening-text">Western Europe recorded over 9,000 attacks but averaged barely half a death per incident —
+      terrorism as political theater, designed to shock, not slaughter. Central America told a different story: 81
+      medium-casualty events and 4 of the era's 14 deadliest attacks.</p>
+    <p class="opening-text">The cameras pointed at Europe. The killing was happening in Latin America and the world
+      was barely watching.</p>
+    <p class="opening-text" style="margin-top: 2rem; font-style: italic; color: var(--text);">Then the Cold War ended.
+      And everything changed.</p>
+  </div>
+
+  <!-- ACT II  -->
+  <div class="act-header">
+    <div class="act-label">Act II</div>
+    <h2>The Quiet Before the Storm</h2>
+    <p class="act-years">1990 – 2000</p>
+  </div>
+
+  <div style="max-width: 1200px; margin: 2rem auto; padding: 0 2rem;">
+    <div class="newspaper-clipping" style="padding: 3.5rem 4rem;">
+      <img src="images/berlin_wall.jpg" alt="West Berliners crowded in front of the Berlin Wall on November 11, 1989"
+        style="width:100%; border-radius:2px; filter: grayscale(30%) contrast(1.05); margin-bottom: 0.8rem;">
+      <div class="newspaper-source">West Berliners crowded in front of the Berlin Wall on November 11, 1989, watching
+        East German border guards demolishing a section of the barrier. Gerard Malie/AFP/AFP via Getty Images. Via
+        href="https://edition.cnn.com/2019/11/07/europe/berlin-wall-fall-30th-anniversary-intl-grm" target="_blank"
+        style="color: var(--primary); text-decoration: underline;">CNN</a></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="opening-text">
+      <strong>November 1989. The Berlin Wall fell.</strong> It was more than the
+      disappearance of a physical barrier; it was the total collapse of geopolitical warfare that had defined the
+      world for forty years.
+      At the time, a wave of optimism swept through the West believing that the "End of History" had arrived and that
+      peace was finally within reach.
+    </p>
+
+    <p class="opening-text">
+      For two decades, political violence had been
+      largely contained within the rigid cage of the Cold War. Terrorism had been a tool driven by clear ideologies,
+      and governed by a brutal but predictable logic.
+    </p>
+
+    <p class="opening-text">
+      Without its constraints would these militant groups wither away? Or would they, evolve into something far more
+      volatile, decentralized, and uncontrollable?
+    </p>
+  </div>
+
+  <div class="section">
+    <p class="opening-text">With the Cold War ended. The proxy wars dried up. The revolutionary groups lost their
+      funding,
+      ideology, and momentum.</p>
+    <p class="opening-text">The map should have gone dark.</p>
+
+    <div class="chart-container">
+      <iframe src="charts/act2_4_geo_shift.html" style="height:600px;"></iframe>
+    </div>
+
+    <div class="pull-quote">The violence shifted, settling into new regions.</div>
+
+    <p class="opening-text">Latin America faded. But new hotspots were already glowing: Algeria, Sri Lanka, India, and a
+      region that would soon consume everything — the Middle East.</p>
+
+    <div class="chart-container">
+      <iframe src="charts/act2_1_freq.html" style="height:600px;"></iframe>
+    </div>
+
+    <p style="font-size: 1.4rem; color: var(--text); margin-top: 2rem; margin-bottom: 0;">Fewer attacks. Was each one
+      getting <em style="color: var(--danger);">deadlier?</em></p>
+  </div>
+
+  <div style="max-width: 1200px; margin: 2rem auto; padding: 0 2rem;">
+    <div class="newspaper-clipping" style="padding: 3.5rem 4rem;">
+      <div style="max-width: 60%; margin: 0 auto 2rem;">
+        <img src="images/wtc_1993_3.jpg" alt="New York Post - BOMBED - World Trade Center 1993"
+          style="width:100%; border-radius:2px;">
+        <div class="newspaper-source" style="margin-top: 0.8rem; text-align: center;">New York Post, February 27, 1993.
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <div>
+          <img src="images/wtc_1993.webp" alt="1993 World Trade Center bombing"
+            style="width:100%; border-radius:2px; filter: grayscale(30%) contrast(1.05);">
+          <div class="newspaper-source" style="margin-top: 0.8rem;">1993 World Trade Center bombing. <a
+              href="https://2021-2025.state.gov/1993-world-trade-center-bombing/" target="_blank"
+              style="color: var(--primary); text-decoration: underline;">U.S. Department of State</a></div>
+        </div>
+        <div>
+          <img src="images/wtc_1993_2.jpg" alt="1993 World Trade Center bombing aftermath"
+            style="width:100%; border-radius:2px; filter: grayscale(30%) contrast(1.05);">
+          <div class="newspaper-source" style="margin-top: 0.8rem;">World Trade Center Bombing 1993. <a
+              href="https://www.fbi.gov/history/famous-cases/world-trade-center-bombing-1993" target="_blank"
+              style="color: var(--primary); text-decoration: underline;">Federal Bureau of Investigation</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="opening-text">The 90's saw attack frequency plummet, from over 5,000 incidents in 1992 to under 1,000 by
+      1998. The Cold War's end had starved many groups of funding and purpose. But volume and lethality are different
+      questions.</p>
+
+    <div class="chart-container">
+      <iframe src="charts/act2_3_lethality_bubble.html" style="height:550px;"></iframe>
+    </div>
+
+    <div class="pull-quote">The attacks got rarer. They also got worse.</div>
+
+    <p class="opening-text">Average kills per attack climbed sharply in the late 90's even as the total number of
+      incidents collapsed. Fewer groups were operating, but the ones that survived were more capable, more radical, and
+      more willing to kill.</p>
+    <p class="opening-text">A new kind of terrorism was taking shape.</p>
+
+    <div style="max-width: 1200px; margin: 2rem auto; padding: 0 2rem;">
+      <div class="newspaper-clipping" style="padding: 3.5rem 4rem;">
+        <img src="images/Oklahoma.jpg" alt="West Berliners crowded in front of the Berlin Wall on November 11, 1989"
+          style="width:100%; border-radius:2px; filter: grayscale(30%) contrast(1.05); margin-bottom: 0.8rem;">
+        <div class="newspaper-source" style="margin-top: 0.8rem;">The New York Times, April 20, 1995. Via <a
+            href="https://x.com/JeffreyGuterman/status/1649050291264962560" target="_blank"
+            style="color: var(--primary); text-decoration: underline;">@JeffreyGuterman</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="chart-container">
+      <iframe src="charts/act2_2_suicide.html" style="height:500px;"></iframe>
+    </div>
+
+    <p class="opening-text">For most of the decade, suicide attacks barely registered a fraction of a percent. In
+      98 and 99 they spiked. Al-Qaeda's embassy bombings in Kenya and Tanzania announced a new doctrine: die for the
+      mission.</p>
+    <p class="opening-text">The tactic was still rare. But its arrival signaled something the data couldn't yet
+      quantify
+      — a willingness to trade a life for a headline that would define the next era.</p>
+
+    <div class="finding">
+      <div class="finding-label">Finding</div>
+      <p>Suicide attacks jumped from near zero to almost 2% of all incidents in 1998 — driven by Al-Qaeda's
+        simultaneous
+        bombings of US embassies in Kenya and Tanzania that killed 224 people. By 1999, the rate held. A tactic that
+        barely existed at the start of the decade had announced itself by the end.</p>
+
+    </div>
+
+    <div class="pull-quote">By 1999, global terrorism was at its lowest point in two decades.</div>
+    <p class="opening-text" style="font-style: italic; color: var(--text);">Two years later, everything changed.</p>
+  </div>
+
+  <div style="max-width: 1000px; margin: 4rem auto; padding: 0 2rem;">
+    <img src="images/twin_towers.webp" alt="The Twin Towers and the Statue of Liberty, New York City"
+      style="width:100%; border-radius:2px;">
+  </div>
+
+  <!-- ACT III PLACEHOLDER -->
+  <div class="act-header" style="border-top: none;">
+    <div class="act-label">Act III</div>
+    <h2>The Age of Mass Casualty</h2>
+    <p class="act-years">2001 – 2014</p>
+  </div>
+
+  <div style="max-width: 1200px; margin: 2rem auto; padding: 0 2rem;">
+    <div class="newspaper-clipping" style="padding: 3.5rem 4rem;">
+      <img src="images/911_headline.webp" alt="September 11, 2001 newspaper front page"
+        style="width:100%; border-radius:2px; filter: grayscale(30%) contrast(1.05); margin-bottom: 0.8rem;">
+      <div class="newspaper-source">The New York Times, September 12, 2001. Via <a
+          href="https://www.nytimes.com/2021/09/11/business/dealbook/Sept-11-archive.html" target="_blank"
+          style="color: var(--primary); text-decoration: underline;">NYT Sept. 11 Archive</a></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="opening-text">The 9/11 plotters didn't coordinate from caves. They used Hotmail accounts at public
+      libraries, coded language in chat rooms, and shared email drafts that were never sent, digital dead drops
+      invisible to surveillance</p>
+
+    <p class="opening-text">Intelligence agencies suspected something even more sophisticated: steganography — secret
+      messages embedded in the pixels of ordinary images posted on public websites. Whether Al-Qaeda actually used the
+      technique for 9/11 remains debated. But the fact that it was plausible signaled a fundamental shift: terrorism was
+      no longer just about bombs and bullets. It was becoming a technological operation.</p>
+  </div>
+
+  <div class="section">
+    <p class="opening-text">Between 2001 and 2014, global terrorist attacks surged from roughly 2,000 per year to over
+      16,000. An 8x increase in just over a decade. But who was behind it?</p>
+  </div>
+
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+    <div class="chart-container">
+      <iframe src="charts/act3_2_attribution_marimekko.html" style="height:500px;"></iframe>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="pull-quote">The violence outgrew its authors.</div>
+
+    <p class="opening-text">Between 2001 and 2003, roughly 60% of attacks could be attributed to a known organization.
+      By 2006, that ratio inverted — the majority of attacks became unattributed. By 2013, nearly two-thirds of all
+      incidents had no confirmed perpetrator.</p>
+  </div>
+
+  <div style="max-width: 1200px; margin: 2rem auto; padding: 0 2rem;">
+    <div class="newspaper-clipping" style="padding: 3.5rem 4rem;">
+      <img src="images/iraq_war.webp"
+        alt="U.S. Marines from Task Force Tarawa search for Iraqi troops in Nasiriyah, March 26, 2003"
+        style="width:100%; border-radius:2px; filter: grayscale(20%) contrast(1.05); margin-bottom: 0.8rem;">
+      <div class="newspaper-source">U.S. Marines from Task Force Tarawa search for Iraqi troops in the southern Iraqi
+        city of Nasiriyah, March 26, 2003. Joe Raedle/Getty Images. Via <a
+          href="https://www.npr.org/sections/pictureshow/2023/03/20/1164272335/iraq-war-20th-anniversay-photos-american-invasion"
+          target="_blank" style="color: var(--primary); text-decoration: underline;">NPR</a></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="opening-text">A suicide bombing is, by nature, an organizational act. It requires recruitment,
+      radicalization, planning, and a willingness to claim the result. There is no martyrdom without an audience.</p>
+
+    <p class="opening-text">If terrorism is becoming faceless, the most identity-driven tactic should be losing ground.
+    </p>
+
+    <div class="chart-container" style="border: none; background: none;">
+      <iframe src="charts/act3_3_suicide_counter.html" style="height:600px;"></iframe>
+    </div>
+
+    <p class="opening-text">The count climbs — from 54 to 746. But the share collapses — from 2.8% to 4.4%. The numbers
+      are diverging.</p>
+
+    <div class="pull-quote">The most deliberate form of terrorism was being eclipsed by the most chaotic.</div>
+
+    <p class="opening-text">Suicide attacks weren't disappearing. They were being drowned out — swallowed by a flood of
+      anonymous violence that didn't need martyrs.</p>
+
+    <p style="font-size: 1.4rem; color: var(--text); margin-top: 3rem; margin-bottom: 0;">More attacks. Who was
+      <em style="color: var(--danger);">dying?</em>
+    </p>
+  </div>
+
+  <div style="max-width: 1200px; margin: 2rem auto; padding: 0 2rem;">
+    <div class="newspaper-clipping" style="padding: 3.5rem 4rem;">
+      <img src="images/baghdad_bombing.webp" alt="Scene of a car bombing in eastern Baghdad, May 12, 2005"
+        style="width:100%; border-radius:2px; filter: grayscale(20%) contrast(1.05); margin-bottom: 0.8rem;">
+      <div class="newspaper-source">The scene of a car bombing in eastern Baghdad, May 12, 2005. The device exploded
+        near a busy marketplace in a mainly Shia district. Wathiq Khuzaie/Getty Images. Via <a
+          href="https://www.npr.org/sections/pictureshow/2023/03/20/1164272335/iraq-war-20th-anniversay-photos-american-invasion"
+          target="_blank" style="color: var(--primary); text-decoration: underline;">NPR</a></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="opening-text">More attacks, more chaos, more anonymity. But volume alone doesn't tell us about intent. Are
+      these attacks becoming deadlier — or just noisier?</p>
+
+    <p class="opening-text">If the violence is driven by fragmented, anonymous actors, we'd expect lower-casualty,
+      higher-frequency attacks. Decentralized groups lack the infrastructure for mass-casualty operations. But if
+      organizations like ISIL and Boko Haram are driving the deadliest events, we'd see a divergence — average lethality
+      dropping while peak lethality spikes.</p>
+  </div>
+
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+    <div class="chart-container">
+      <iframe src="charts/act3_5_quadrant_lethality.html" style="height:600px;"></iframe>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="pull-quote">Terrorism migrated from precision to chaos.</div>
+
+    <p class="opening-text">The dots tell the story. The early 2000s sit in the top-left quadrant — fewer attacks,
+      higher lethality. Precision terror. By 2008, the dots drift to the bottom-right — more attacks, fewer deaths per
+      incident. The chaos era.</p>
+
+    <p class="opening-text">2014 breaks the pattern. It sits far right and drifts back upward — the sheer volume of
+      ISIL's campaign pushed both frequency and lethality simultaneously. Nearly 45,000 people died that year. Not
+      because each attack was worse, but because there were simply too many of them.</p>
+
+    <div class="finding">
+      <div class="finding-label">Finding</div>
+      <p>This is not the deadliest era per attack. It is the deadliest era by volume. Average fatalities per attack
+        dropped from ~4 in 2001 to ~1.6 by 2010. But total deaths surged from 7,700 to nearly 45,000. The math is
+        simple: volume overwhelms lethality.</p>
+    </div>
+
+    <p style="font-size: 1.4rem; color: var(--text); margin-top: 3rem; margin-bottom: 0;"><em
+        style="color: var(--primary);">Where</em> was all this violence concentrated?</p>
+  </div>
+
+  <div class="section">
+    <p class="opening-text">The violence was escalating, fragmenting, and growing more chaotic. But was it spreading —
+      or collapsing into a handful of places?</p>
+
+    <p class="opening-text">Two models compete. The contagion model says terrorism spreads like a virus — metastasizing
+      from region to region as ideologies travel and cells multiply. The concentration model says the opposite:
+      terrorism thrives only in specific conditions — state collapse, sectarian conflict, ungoverned territory.</p>
+  </div>
+
+  <div class="section">
+    <div class="pull-quote">The War on Terror didn't make terrorism global. It concentrated it.</div>
+
+    <p class="opening-text">In 2001, seven countries were needed to account for half of all attacks. By 2007, that
+      number dropped to three. Iraq alone accounts for nearly 16,000 incidents — more than Pakistan and Afghanistan
+      combined.</p>
+
+    <p class="opening-text">The post-2003 spike was not a worldwide epidemic. It was the product of a handful of wars
+      and failed states — thousands of localized incidents aggregated into a single global statistic that implied a
+      threat far more dispersed than it actually was.</p>
+  </div>
+
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+    <div class="chart-container">
+      <iframe src="charts/act3_6_treemap_countries.html" style="height:500px;"></iframe>
+    </div>
+  </div>
+
+  <!-- ISIS/Mosul headline -->
+  <div style="max-width: 1200px; margin: 2rem auto; padding: 0 2rem;">
+    <div class="newspaper-clipping" style="padding: 3.5rem 4rem;">
+      <div class="newspaper-masthead">June 10, 2014</div>
+      <div class="newspaper-headline">Insurgents Seize Iraqi City of Mosul as Security Forces Flee</div>
+      <div class="newspaper-subhead">3,000 ISIS fighters routed 30,000 Iraqi soldiers. Iraq's second largest city fell
+        in four days. Half a million civilians fled. The caliphate had begun.</div>
+      <div class="newspaper-source">Via <a
+          href="https://www.washingtonpost.com/world/insurgents-seize-iraqi-city-of-mosul-as-troops-flee/2014/06/10/21061e87-8fcd-4ed3-bc94-0e309af0a674_story.html"
+          target="_blank" style="color: var(--primary); text-decoration: underline;">The Washington Post</a></div>
+    </div>
+  </div>
+
+  <!-- Org heatmap -->
+  <div class="section">
+    <p class="opening-text">Behind the statistics, there are still organizations — groups with names, ideologies,
+      territories, and timelines. Who were the dominant actors, and how long did they last?</p>
+  </div>
+
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+    <div class="chart-container">
+      <iframe src="charts/act3_7_org_heatmap.html" style="height:550px;"></iframe>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="pull-quote">ISIL didn't build slowly. It detonated.</div>
+
+    <p class="opening-text">The Taliban spans the entire era — 14 years of relentless escalation, never declining. FARC
+      and PKK persisted just as long. But ISIL stands apart: two tiles on the heatmap, both blazing. In just two years
+      of recorded activity, it produced more attacks at peak than any other group — 1,251 in 2014 alone.</p>
+
+    <p class="opening-text">The only major group to be fully defeated was the LTTE, destroyed by Sri Lanka's military in
+      2009. Every other dominant organization was still active — and in most cases still escalating — by 2014.</p>
+
+    <div class="finding">
+      <div class="finding-label">Finding</div>
+      <p>This era was shaped by persistent insurgencies alongside explosive newcomers. The Taliban, FARC, and PKK
+        sustained campaigns across the full 14 years. Al-Shabaab, TTP, and Boko Haram emerged from specific conflicts
+        and escalated rapidly. ISIL arrived last and burned brightest. The violence wasn't a revolving door — it was an
+        accumulation.</p>
+    </div>
+  </div>
+
+  <!-- Bin Laden Situation Room -->
+  <div style="max-width: 1200px; margin: 3rem auto; padding: 0 2rem;">
+    <div class="newspaper-clipping" style="padding: 3.5rem 4rem;">
+      <img src="images/situation_room.jpg"
+        alt="President Obama and national security team in the Situation Room, May 1, 2011"
+        style="width:100%; border-radius:2px; margin-bottom: 0.8rem;">
+      <div class="newspaper-source">President Obama and his national security team monitor the Osama bin Laden raid, May
+        1, 2011. Official White House Photo by Pete Souza. Public domain.</div>
+    </div>
+  </div>
+
+  <!-- Act III closing -->
+  <div class="section">
+    <p class="opening-text">On May 1, 2011, U.S. Navy SEALs killed Osama bin Laden in Abbottabad, Pakistan. The
+      architect of 9/11 was gone.</p>
+
+    <p class="opening-text">But the data kept climbing. The organizations kept multiplying. The violence kept
+      concentrating. Killing the leader didn't kill the machine.</p>
+
+    <p class="opening-text" style="font-style: italic; color: var(--text);">By 2014, global terrorism had reached its
+      highest point in recorded history. What came next would test whether the world had learned anything at all.</p>
+  </div>
+
+  <!-- Act IV Opening -->
+  <div class="act-header">
+    <div class="act-label">Act IV</div>
+    <h2>The New Landscape</h2>
+    <p class="act-years">2015 – 2021</p>
+  </div>
+
+  <!-- ISIS Baghouz -->
+  <div style="max-width: 1200px; margin: 3rem auto; padding: 0 2rem;">
+    <div class="newspaper-clipping" style="padding: 3.5rem 4rem;">
+      <img src="images/isis_baghouz_2019.png"
+        alt="New York Times — ISIS Caliphate Crumbles as Last Village in Syria Falls, March 23, 2019"
+        style="width:100%; border-radius:2px; margin-bottom: 0.8rem;">
+      <div class="newspaper-source">The New York Times, March 23, 2019. Via <a
+          href="https://www.nytimes.com/2019/03/23/world/middleeast/isis-syria-caliphate.html" target="_blank"
+          style="color: var(--primary); text-decoration: underline;">nytimes.com</a></div>
+    </div>
+  </div>
+
+  <div class="section">
+
+    <p class="opening-text">The caliphate was gone. The territory that once stretched from Aleppo to Mosul — home to
+      eight million people under black flags — had been reduced to a single village on the Euphrates, then to nothing
+      at
+      all.</p>
+
+    <p class="opening-text">But the subhead told the real story: <em>"signs of the group's resurgence are already
+        visible."</em> Killing the caliphate didn't kill the violence. It scattered it.</p>
+
+    <p class="opening-text" style="font-style: italic; color: var(--text);">The numbers were falling. The question was
+      whether that meant the world was getting safer — or just that the violence was changing shape.</p>
+  </div>
+
+  <div class="section">
+    <p class="opening-text">Act III ended at the peak. 2014 — over 16,000 attacks in a single year, the highest in
+      recorded history. The only question left was whether it would keep climbing.</p>
+
+    <div class="chart-container">
+      <iframe src="charts/act4_1_freq.html" style="height:550px;"></iframe>
+    </div>
+
+    <div class="pull-quote">The crosshair pulled back. But pulling back isn't the same as standing down.</div>
+
+    <p class="opening-text">From 2015 onward, global attack counts fell year-over-year — from that historic peak to
+      roughly 8,000 by 2020. The intensity of the previous era was visibly receding.</p>
+
+    <p class="opening-text">But decline in volume doesn't mean decline in danger. The harder question is what kind of
+      violence replaced the mass-casualty wave.</p>
+  </div>
+
+  <div class="section">
+    <p class="opening-text">The attack count dropped after 2014. But body counts don't always follow the same curve.
+      Fewer attacks should mean fewer deaths — unless the killing simply moved somewhere else.</p>
+
+    <div class="chart-container" style="max-width: 1200px; margin: 2rem auto;">
+      <object data="charts/act4_3_casualties_redistribution.html" type="text/html" width="100%" height="750"
+        style="border:none;"></object>
+    </div>
+
+    <div class="pull-quote">The map changed, the violence didn't.</div>
+
+    <p class="opening-text">The Middle East saw a dramatic collapse — from nearly 18,000 deaths to under 3,000. But
+      South Asia climbed, and Sub-Saharan Africa held steady. The overall decline is real, but zoom in and the picture
+      fractures.</p>
+
+    <p class="opening-text">The Sahel, the Horn of Africa, Afghanistan — they absorbed what the old battlefields shed.
+      Fewer people died in total, but the suffering pooled in the places least equipped to handle it.</p>
+  </div>
+
+  <div class="section">
+    <p class="opening-text">Behind every statistic is an organization. And every organization has a lifecycle — a rise,
+      a peak, and sometimes a collapse. The final question of this series isn't about attacks or casualties. It's about
+      the groups themselves.</p>
+
+    <p class="opening-text">The full 50-year dataset maps the trajectory of the most significant organizations — which
+      ones were still active by 2020, which peaked and crashed, and what the era of fragmentation actually replaced.</p>
+
+    <div style="width: 95vw; margin-left: calc(-47.5vw + 50%); margin-top: 2rem; margin-bottom: 2rem;">
+      <iframe src="charts/act4_5_org_lifecycle.html" style="height:600px; width:100%; border:none;"></iframe>
+    </div>
+
+    <div class="pull-quote">Some groups collapsed, some were dismantled, and some remain active.</div>
+
+    <p class="opening-text">The IRA, Shining Path, LTTE, FARC — they all show the same arc. A dark band that brightens
+      to peak intensity, then fades to nothing. Peace agreements, military defeat, political normalization. Their
+      collapse is complete and visible in the data.</p>
+
+    <p class="opening-text">Then there are the ones that never fell. The Taliban, CPI-Maoist, NPA, PKK — persistent
+      activity across decades, no dramatic peak, no collapse. Entrenched insurgencies feeding on structural grievances
+      that military operations alone cannot resolve.</p>
+
+    <p class="opening-text">And then there's ISIL. The sharpest trajectory of any group in the dataset — explosive
+      emergence, brief dominance, rapid decline as territory was lost. But Al-Shabaab and Boko Haram survived that era.
+      They are now the primary carriers of organized terrorist violence.</p>
+
+    <p class="opening-text" style="font-style: italic; color: var(--text);">The new normal is not a world without
+      organized terrorism. It is a world where the dominant groups are harder to defeat, operating in states too weak to
+      contain them.</p>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- CLOSING FRAME -->
+  <!-- ══════════════════════════════════════════════ -->
+
+  <!-- Infographic -->
+  <div style="width: 95vw; margin-left: calc(-47.5vw + 50%); margin-top: 3rem; margin-bottom: 0;">
+    <iframe src="charts/closing_infographic.html" style="height:1200px; width:100%; border:none;"></iframe>
+  </div>
+
+  <!-- Closing frame -->
+  <div class="closing" style="margin-top: 3rem;">
+    <p class="opening-text">Fifty years. Four acts. 214,000 incidents. The tactics changed. The geography shifted. The
+      technology evolved. The organizations rose and fell.</p>
+    <p class="opening-text">But the pattern held.</p>
+    <div class="pull-quote">War. War never changes.</div>
+  </div>
+
+  <!-- Links -->
+  <div style="text-align: center; margin: 3rem 0 2rem 0;">
+    <a href="charts/dashboard.html" target="_blank"
+      style="color: var(--primary); font-size: 1.1rem; text-decoration: none; border-bottom: 1px solid var(--primary);">
+      Explore the data yourself →
+    </a>
+  </div>
+
+  <div style="text-align: center; margin: 2rem 0 5rem 0; display: flex; justify-content: center; gap: 2rem;">
+    <a href="llm_usage.pdf" target="_blank"
+      style="color: var(--primary); font-size: 1.1rem; text-decoration: none; border-bottom: 1px solid var(--primary);">
+      LLM Usage Log →
+    </a>
+    <a href="progress_log.pdf" target="_blank"
+      style="color: var(--primary); font-size: 1.1rem; text-decoration: none; border-bottom: 1px solid var(--primary);">
+      Progress Log →
+    </a>
+  </div>
+
+  <div style="text-align: center; margin: 3rem 0 4rem 0; color: var(--text-muted); font-size: 0.9rem;">
+    Mingyang · Ishika · Sebastian
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- SCROLL OBSERVER -->
+  <!-- ══════════════════════════════════════════════ -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.section').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+
+</html>

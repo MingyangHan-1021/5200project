@@ -1,0 +1,2467 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_008b17b085cc7f49779638adbea15c23 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_008b17b085cc7f49779638adbea15c23" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_008b17b085cc7f49779638adbea15c23 = L.map(
+                "map_008b17b085cc7f49779638adbea15c23",
+                {
+                    center: [20.0, 0.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 2,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_e52d4635448471e16b7972c7b19bd982 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_e52d4635448471e16b7972c7b19bd982.addTo(map_008b17b085cc7f49779638adbea15c23);
+        
+    
+            var heat_map_4cb7b41bb2bbc6c0478dada60eb5f0a7 = L.heatLayer(
+                [[34.516895, 69.147011, 25], [41.3275, 19.818889, 1], [36.763763, 3.055413, 4], [-9.9581515, 15.6815265, 56], [-34.61768, -58.444435, 622], [-33.873651, 151.20689, 26], [48.208174, 16.373819, 61], [24.313923, -78.466186, 2], [26.217001, 50.587414, 2], [23.166916, 91.7565865, 80], [13.088666499999999, -59.554837500000005, 2], [50.836426, 4.367415, 99], [17.497713, -88.186654, 1], [-16.509317, -68.10434, 210], [-24.658056, 25.912222, 8], [-22.908278, -43.197026, 88], [45.420943, -75.698945, 5], [42.5, 27.466667, 3], [12.347598, -1.538065, 1], [11.558831, 104.917445, 7], [45.42153, -75.697193, 22], [4.37474, 18.551292, 2], [16.7813885, 16.0703445, 2], [-33.366238, -70.505302, 1782], [31.231763, 121.484443, 3], [5.19688, -74.8977775, 3178], [9.933333, -84.083333, 58], [35.166729, 33.367586, 57], [50.087811, 14.42046, 4], [55.676075, 12.568316, 20], [11.588591, 43.145343, 4], [15.304193, -61.384225, 2], [18.456792, -69.951164, 44], [52.50153, 13.401851, 35], [-0.3378025, -78.522629, 112], [30.084629, 31.334314, 51], [13.69288, -89.164841, 4207], [13.579801, 38.933652, 23], [-51.692214, -57.8589, 1], [-17.624167, 177.452778, 5], [60.169813, 24.93824, 1], [43.604652, 2.34233, 1323], [5.495556, -54.030833, 3], [0.412811, 9.460859, 1], [5.55, -0.2, 1], [37.99749, 23.762728, 422], [12.1362685, -61.6933535, 4], [16.2411, -61.5331, 38], [14.622869, -90.529068, 1547], [9.578658, -13.631554000000001, 2], [6.821806, -58.159218, 5], [18.527716, -72.33284, 28], [14.0833, -87.2167, 200], [22.281867, 114.161326, 5], [47.498406, 19.040758, 1], [64.2668225, -21.6769675, 2], [30.898024, 75.636624, 1168], [-6.208821, 106.846046, 12], [35.724533, 51.40519, 408], [33.303566000000004, 44.371773, 30], [53.361675, -6.245485, 89], [31.771599, 35.2034, 572], [42.5125225, 12.244107, 1310], [18.021429, -76.798279, 12], [35.689125, 139.747742, 161], [31.950001, 35.933331, 37], [-1.28518, 36.821107, 12], [29.347702, 47.94912, 30], [17.965664, 102.623034, 1], [33.888523, 35.503513, 1261], [-29.310013, 27.480083, 19], [32.867867, 13.189067, 8], [49.611621, 6.131935, 9], [5.862565, 116.137109, 29], [4.174679, 73.509354, 1], [35.89779, 14.514106, 13], [14.609856, -61.068731, 10], [22.734151, -12.467545, 3], [-20.337556499999998, 57.506585, 2], [19.371887, -99.086624, 137], [28.649062999999998, -9.0846045, 10], [-23.972277, 32.983201, 125], [17.108936, 97.466667, 61], [-18.623616, 17.059734, 106], [27.708754, 85.329498, 9], [52.370216, 4.895168, 58], [-22.2758, 166.458, 28], [-17.734818, 168.322029, 1], [-43.532054, 172.636225, 4], [12.881334, -86.02984, 1375], [16.381473, 8.8783855, 2], [6.618911, 3.362288, 6], [15.325443, 44.211895, 4], [59.913869, 10.752245, 4], [33.594013, 71.53743, 209], [8.994269, -79.518792, 38], [-6.228344, 155.476861, 24], [-25.282773, -57.63561, 8], [-4.225356, 15.25106, 3], [-11.967368, -76.364786, 4034], [14.596051, 121.057495, 815], [50.666667, 19.9458, 3], [38.725299, -9.150036, 132], [25.29161, 51.530437, 1], [-17.828394, 31.052986, 58], [44.433333, 26.1, 2], [21.543155, 39.826209, 9], [14.764504, -17.366029, 4], [-4.616858, 55.44939, 2], [1.27986, 103.848989, 4], [2.059819, 45.326115, 18], [-26.3004465, 28.033232, 992], [36.4804835, 126.977969, 14], [12.825647, 44.846416, 1], [43.00732, 40.989151, 8], [43.036248, -2.685667, 2204], [7.488566, 80.462876, 1253], [14.034878, 32.529136, 33], [5.616667, -54.997046, 47], [-26.4143405, 31.259931, 4], [59.332788, 18.064488, 14], [46.947922, 7.444608, 74], [36.201721, 37.14352, 139], [24.337204, 120.571582, 2], [-6.813546, 39.239418, 1], [13.678221, 100.560852, 91], [6.172553, 1.231572, 3], [10.666667, -61.516667, 5], [35.860776, 10.387861000000001, 8], [39.930771, 32.76754, 790], [0.354865, 32.580224, 77], [25.1927865, 55.18058, 12], [54.607712, -5.95621, 2954], [38.908642, -80.277857, 1991], [-34.891151, -56.187214, 51], [41.902887, 12.453553, 1], [10.301637, -66.962128, 97], [31.716644, 35.114631, 393], [50.732674, 8.680285, 519], [27.153611, -13.203333, 1], [44.818611, 20.468056, 11], [-4.389166, 15.33762, 9], [-15.415393, 28.284354, 29], [-18.533157, 30.838409, 57]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 18,
+  "radius": 15,
+  "blur": 20,
+  "gradient": {
+  0.4: "#4A90D9",
+  0.6: "#F4A236",
+  1.0: "#D72638",
+},
+}
+            );
+        
+    
+            heat_map_4cb7b41bb2bbc6c0478dada60eb5f0a7.addTo(map_008b17b085cc7f49779638adbea15c23);
+        
+    
+            var marker_cluster_3919e92a45d719aaa9925c0a03feedde = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_5ebcbe75ada37756e77faece252c986f = L.circleMarker(
+                [34.516895, 69.147011],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_5ebcbe75ada37756e77faece252c986f.bindTooltip(
+                `<div>
+                     Afghanistan: 25 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cfcc688cf03dc5f8a3646d55970a6433 = L.circleMarker(
+                [41.3275, 19.818889],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.02, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_cfcc688cf03dc5f8a3646d55970a6433.bindTooltip(
+                `<div>
+                     Albania: 1 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_060fea0aa43bbe5ea987a4f45d550800 = L.circleMarker(
+                [36.763763, 3.055413],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.08, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_060fea0aa43bbe5ea987a4f45d550800.bindTooltip(
+                `<div>
+                     Algeria: 4 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eca3d7e5bcb622cef8cdc4a056749f8a = L.circleMarker(
+                [-9.9581515, 15.6815265],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1.12, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_eca3d7e5bcb622cef8cdc4a056749f8a.bindTooltip(
+                `<div>
+                     Angola: 56 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_396208ee52fd44c49e6903a3ea0fe8ca = L.circleMarker(
+                [-34.61768, -58.444435],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.44, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_396208ee52fd44c49e6903a3ea0fe8ca.bindTooltip(
+                `<div>
+                     Argentina: 622 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ea24329e209d29092053a873bf3695f8 = L.circleMarker(
+                [-33.873651, 151.20689],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.52, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_ea24329e209d29092053a873bf3695f8.bindTooltip(
+                `<div>
+                     Australia: 26 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_095a734623b53da507507ea0dbb59aa8 = L.circleMarker(
+                [48.208174, 16.373819],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1.22, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_095a734623b53da507507ea0dbb59aa8.bindTooltip(
+                `<div>
+                     Austria: 61 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6a77241bd441cdc894141dcc8c801de9 = L.circleMarker(
+                [24.313923, -78.466186],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.04, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_6a77241bd441cdc894141dcc8c801de9.bindTooltip(
+                `<div>
+                     Bahamas: 2 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dbf6b10d4d8aea219ee4b85797f47a8b = L.circleMarker(
+                [26.217001, 50.587414],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.04, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_dbf6b10d4d8aea219ee4b85797f47a8b.bindTooltip(
+                `<div>
+                     Bahrain: 2 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e6771b8a31efef6510ddf04e68d32293 = L.circleMarker(
+                [23.166916, 91.7565865],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1.6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_e6771b8a31efef6510ddf04e68d32293.bindTooltip(
+                `<div>
+                     Bangladesh: 80 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_371dd9c76a889e6c3a200b3742272ccd = L.circleMarker(
+                [13.088666499999999, -59.554837500000005],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.04, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_371dd9c76a889e6c3a200b3742272ccd.bindTooltip(
+                `<div>
+                     Barbados: 2 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_907a4ec0a06bc784e80ff02b33642035 = L.circleMarker(
+                [50.836426, 4.367415],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1.98, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_907a4ec0a06bc784e80ff02b33642035.bindTooltip(
+                `<div>
+                     Belgium: 99 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0c4d26c4afb66967950082b96315900b = L.circleMarker(
+                [17.497713, -88.186654],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.02, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_0c4d26c4afb66967950082b96315900b.bindTooltip(
+                `<div>
+                     Belize: 1 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_89b5afe2c330a55cd5b8676e391383d0 = L.circleMarker(
+                [-16.509317, -68.10434],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.2, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_89b5afe2c330a55cd5b8676e391383d0.bindTooltip(
+                `<div>
+                     Bolivia: 210 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5b3254f50e4da5870d501981ee8965a5 = L.circleMarker(
+                [-24.658056, 25.912222],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.16, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_5b3254f50e4da5870d501981ee8965a5.bindTooltip(
+                `<div>
+                     Botswana: 8 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_410c77a8a0aa79143d79c491bc50edd9 = L.circleMarker(
+                [-22.908278, -43.197026],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1.76, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_410c77a8a0aa79143d79c491bc50edd9.bindTooltip(
+                `<div>
+                     Brazil: 88 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_11a13134dba2c3c2d09f2964341f7e22 = L.circleMarker(
+                [45.420943, -75.698945],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.1, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_11a13134dba2c3c2d09f2964341f7e22.bindTooltip(
+                `<div>
+                     Brunei: 5 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6f0242d7bc7b391258d900f63b857a5b = L.circleMarker(
+                [42.5, 27.466667],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.06, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_6f0242d7bc7b391258d900f63b857a5b.bindTooltip(
+                `<div>
+                     Bulgaria: 3 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8d9b987c9670cba46a3eb7cbf3203fd8 = L.circleMarker(
+                [12.347598, -1.538065],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.02, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_8d9b987c9670cba46a3eb7cbf3203fd8.bindTooltip(
+                `<div>
+                     Burkina Faso: 1 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2a3bb4d166d8f411241f9649ecde6529 = L.circleMarker(
+                [11.558831, 104.917445],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.14, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_2a3bb4d166d8f411241f9649ecde6529.bindTooltip(
+                `<div>
+                     Cambodia: 7 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2aed667a32ee24a338a76579f8ce13e5 = L.circleMarker(
+                [45.42153, -75.697193],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.44, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_2aed667a32ee24a338a76579f8ce13e5.bindTooltip(
+                `<div>
+                     Canada: 22 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4503cb0e838c0a8d379fe13257fab568 = L.circleMarker(
+                [4.37474, 18.551292],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.04, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_4503cb0e838c0a8d379fe13257fab568.bindTooltip(
+                `<div>
+                     Central African Republic: 2 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c354356f1d0b696c9294870510817c2a = L.circleMarker(
+                [16.7813885, 16.0703445],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.04, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_c354356f1d0b696c9294870510817c2a.bindTooltip(
+                `<div>
+                     Chad: 2 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_512ee9e3abf14f47fcfd8d07f61ea6a7 = L.circleMarker(
+                [-33.366238, -70.505302],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_512ee9e3abf14f47fcfd8d07f61ea6a7.bindTooltip(
+                `<div>
+                     Chile: 1,782 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5338be15a4077c062d773dfd13a063df = L.circleMarker(
+                [31.231763, 121.484443],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.06, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_5338be15a4077c062d773dfd13a063df.bindTooltip(
+                `<div>
+                     China: 3 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6c3a61d65991138ad1f524a7fe9ef52e = L.circleMarker(
+                [5.19688, -74.8977775],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_6c3a61d65991138ad1f524a7fe9ef52e.bindTooltip(
+                `<div>
+                     Colombia: 3,178 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0b653470a5f960f2ef334cb54323bb81 = L.circleMarker(
+                [9.933333, -84.083333],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1.16, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_0b653470a5f960f2ef334cb54323bb81.bindTooltip(
+                `<div>
+                     Costa Rica: 58 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5c17a99e86e0a2385d54b8e817758ef2 = L.circleMarker(
+                [35.166729, 33.367586],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1.14, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_5c17a99e86e0a2385d54b8e817758ef2.bindTooltip(
+                `<div>
+                     Cyprus: 57 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3cb7db31d9b4b364a399749ae9fa24c5 = L.circleMarker(
+                [50.087811, 14.42046],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.08, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_3cb7db31d9b4b364a399749ae9fa24c5.bindTooltip(
+                `<div>
+                     Czechoslovakia: 4 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dc21817bea8c04a95c24a593e526f33c = L.circleMarker(
+                [55.676075, 12.568316],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.4, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_dc21817bea8c04a95c24a593e526f33c.bindTooltip(
+                `<div>
+                     Denmark: 20 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ba224ab3b2dabf26fe9a10c5881feeab = L.circleMarker(
+                [11.588591, 43.145343],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.08, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_ba224ab3b2dabf26fe9a10c5881feeab.bindTooltip(
+                `<div>
+                     Djibouti: 4 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_97b7f838f871359be65991cf66af6708 = L.circleMarker(
+                [15.304193, -61.384225],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.04, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_97b7f838f871359be65991cf66af6708.bindTooltip(
+                `<div>
+                     Dominica: 2 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_51e0b8de2f4a4deb44cbe0c68ff65aff = L.circleMarker(
+                [18.456792, -69.951164],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.88, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_51e0b8de2f4a4deb44cbe0c68ff65aff.bindTooltip(
+                `<div>
+                     Dominican Republic: 44 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5e60300125d59c29bc5d686391add568 = L.circleMarker(
+                [52.50153, 13.401851],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.7, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_5e60300125d59c29bc5d686391add568.bindTooltip(
+                `<div>
+                     East Germany (GDR): 35 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_045b51c8771e5960773341dc15ca3435 = L.circleMarker(
+                [-0.3378025, -78.522629],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.24, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_045b51c8771e5960773341dc15ca3435.bindTooltip(
+                `<div>
+                     Ecuador: 112 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a0bc7244468dc071e8a39d6ab9107772 = L.circleMarker(
+                [30.084629, 31.334314],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1.02, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_a0bc7244468dc071e8a39d6ab9107772.bindTooltip(
+                `<div>
+                     Egypt: 51 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_df86c93b22c2ac67c48f30b512a3cfc2 = L.circleMarker(
+                [13.69288, -89.164841],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_df86c93b22c2ac67c48f30b512a3cfc2.bindTooltip(
+                `<div>
+                     El Salvador: 4,207 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6c23aeb06f77be5305fc1d210cd41a54 = L.circleMarker(
+                [13.579801, 38.933652],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.46, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_6c23aeb06f77be5305fc1d210cd41a54.bindTooltip(
+                `<div>
+                     Ethiopia: 23 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_08e8bd2d19229936d1893734ba0043c8 = L.circleMarker(
+                [-51.692214, -57.8589],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.02, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_08e8bd2d19229936d1893734ba0043c8.bindTooltip(
+                `<div>
+                     Falkland Islands: 1 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d6174a6b98602bb6d981780fbfd9a4aa = L.circleMarker(
+                [-17.624167, 177.452778],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.1, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_d6174a6b98602bb6d981780fbfd9a4aa.bindTooltip(
+                `<div>
+                     Fiji: 5 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_420f5c958bcc6e14f41ff3763ff38fa2 = L.circleMarker(
+                [60.169813, 24.93824],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.02, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_420f5c958bcc6e14f41ff3763ff38fa2.bindTooltip(
+                `<div>
+                     Finland: 1 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4d154148b889d52c5b594d947f2c3e54 = L.circleMarker(
+                [43.604652, 2.34233],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_4d154148b889d52c5b594d947f2c3e54.bindTooltip(
+                `<div>
+                     France: 1,323 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4eddaccd264cd0e1b8bdbe21e8f8e337 = L.circleMarker(
+                [5.495556, -54.030833],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.06, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_4eddaccd264cd0e1b8bdbe21e8f8e337.bindTooltip(
+                `<div>
+                     French Guiana: 3 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8cc4b59b44e1cfe796bb7bc0724a8c4f = L.circleMarker(
+                [0.412811, 9.460859],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.02, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_8cc4b59b44e1cfe796bb7bc0724a8c4f.bindTooltip(
+                `<div>
+                     Gabon: 1 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a6bd6a013494d98cd39138226c2bef5c = L.circleMarker(
+                [5.55, -0.2],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.02, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_a6bd6a013494d98cd39138226c2bef5c.bindTooltip(
+                `<div>
+                     Ghana: 1 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_333dfcbcb81d0fd3f3a2db59a5aabb95 = L.circleMarker(
+                [37.99749, 23.762728],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.44, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_333dfcbcb81d0fd3f3a2db59a5aabb95.bindTooltip(
+                `<div>
+                     Greece: 422 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e64c522158c3e54853542a4f70aa540d = L.circleMarker(
+                [12.1362685, -61.6933535],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.08, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_e64c522158c3e54853542a4f70aa540d.bindTooltip(
+                `<div>
+                     Grenada: 4 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6dec99407c97d003207c86be50f96f8d = L.circleMarker(
+                [16.2411, -61.5331],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.76, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_6dec99407c97d003207c86be50f96f8d.bindTooltip(
+                `<div>
+                     Guadeloupe: 38 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fb7878dc4f55e66584ba2be5a986b6b0 = L.circleMarker(
+                [14.622869, -90.529068],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_fb7878dc4f55e66584ba2be5a986b6b0.bindTooltip(
+                `<div>
+                     Guatemala: 1,547 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3cbf274a8186917ed18dc08dc476e020 = L.circleMarker(
+                [9.578658, -13.631554000000001],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.04, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_3cbf274a8186917ed18dc08dc476e020.bindTooltip(
+                `<div>
+                     Guinea: 2 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_515bfca577a8acc6e2034fc0fb04dc4a = L.circleMarker(
+                [6.821806, -58.159218],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.1, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_515bfca577a8acc6e2034fc0fb04dc4a.bindTooltip(
+                `<div>
+                     Guyana: 5 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f86c2d8a9601197efd28a59552a85a54 = L.circleMarker(
+                [18.527716, -72.33284],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.56, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_f86c2d8a9601197efd28a59552a85a54.bindTooltip(
+                `<div>
+                     Haiti: 28 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3c2deb38a08835b964306d1dee601b32 = L.circleMarker(
+                [14.0833, -87.2167],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_3c2deb38a08835b964306d1dee601b32.bindTooltip(
+                `<div>
+                     Honduras: 200 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e627fef4eb813172e76dd2d3d26a6726 = L.circleMarker(
+                [22.281867, 114.161326],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.1, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_e627fef4eb813172e76dd2d3d26a6726.bindTooltip(
+                `<div>
+                     Hong Kong: 5 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_adb8421717405726c639109bde5a4194 = L.circleMarker(
+                [47.498406, 19.040758],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.02, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_adb8421717405726c639109bde5a4194.bindTooltip(
+                `<div>
+                     Hungary: 1 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a8f5f6806c8ed7f410d65d0fe3daa242 = L.circleMarker(
+                [64.2668225, -21.6769675],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.04, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_a8f5f6806c8ed7f410d65d0fe3daa242.bindTooltip(
+                `<div>
+                     Iceland: 2 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_421415ffd832b6d86338e0edc62f52cd = L.circleMarker(
+                [30.898024, 75.636624],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_421415ffd832b6d86338e0edc62f52cd.bindTooltip(
+                `<div>
+                     India: 1,168 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5fed3a9f008da765ed54ef1a85f98b49 = L.circleMarker(
+                [-6.208821, 106.846046],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.24, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_5fed3a9f008da765ed54ef1a85f98b49.bindTooltip(
+                `<div>
+                     Indonesia: 12 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e550fc2bcd9ff1d0c23ef0972e10fa5f = L.circleMarker(
+                [35.724533, 51.40519],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.16, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_e550fc2bcd9ff1d0c23ef0972e10fa5f.bindTooltip(
+                `<div>
+                     Iran: 408 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7ef60668936c478fe46f1d1ca539004d = L.circleMarker(
+                [33.303566000000004, 44.371773],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_7ef60668936c478fe46f1d1ca539004d.bindTooltip(
+                `<div>
+                     Iraq: 30 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5ab84250ee4f89b164ee7e8f7fe5ec88 = L.circleMarker(
+                [53.361675, -6.245485],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1.78, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_5ab84250ee4f89b164ee7e8f7fe5ec88.bindTooltip(
+                `<div>
+                     Ireland: 89 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b3e455628730a7a2fa6db3e95b25b815 = L.circleMarker(
+                [31.771599, 35.2034],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.44, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_b3e455628730a7a2fa6db3e95b25b815.bindTooltip(
+                `<div>
+                     Israel: 572 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e4a7d0e7b0ee30141b1f307164c50cc3 = L.circleMarker(
+                [42.5125225, 12.244107],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_e4a7d0e7b0ee30141b1f307164c50cc3.bindTooltip(
+                `<div>
+                     Italy: 1,310 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bde237162545ff63a5770b29ea1a968d = L.circleMarker(
+                [18.021429, -76.798279],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.24, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_bde237162545ff63a5770b29ea1a968d.bindTooltip(
+                `<div>
+                     Jamaica: 12 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0c78a9bf91ad654306983a0fa63961eb = L.circleMarker(
+                [35.689125, 139.747742],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3.22, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_0c78a9bf91ad654306983a0fa63961eb.bindTooltip(
+                `<div>
+                     Japan: 161 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e0387586528db4e559725951785f0969 = L.circleMarker(
+                [31.950001, 35.933331],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.74, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_e0387586528db4e559725951785f0969.bindTooltip(
+                `<div>
+                     Jordan: 37 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9a8ab67ad64d5fdad5f2c5811167303f = L.circleMarker(
+                [-1.28518, 36.821107],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.24, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_9a8ab67ad64d5fdad5f2c5811167303f.bindTooltip(
+                `<div>
+                     Kenya: 12 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f8cd9b2502e2e2ab72a77f08b3df6448 = L.circleMarker(
+                [29.347702, 47.94912],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_f8cd9b2502e2e2ab72a77f08b3df6448.bindTooltip(
+                `<div>
+                     Kuwait: 30 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9e92dfcdc802738098ee753c6fa1aadb = L.circleMarker(
+                [17.965664, 102.623034],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.02, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_9e92dfcdc802738098ee753c6fa1aadb.bindTooltip(
+                `<div>
+                     Laos: 1 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_77ea82cee68f631a582d23dff72445ec = L.circleMarker(
+                [33.888523, 35.503513],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_77ea82cee68f631a582d23dff72445ec.bindTooltip(
+                `<div>
+                     Lebanon: 1,261 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3a81a440867035179ac83ff318774bc8 = L.circleMarker(
+                [-29.310013, 27.480083],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.38, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_3a81a440867035179ac83ff318774bc8.bindTooltip(
+                `<div>
+                     Lesotho: 19 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ea12853f98acf32e7e65d7241ab92396 = L.circleMarker(
+                [32.867867, 13.189067],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.16, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_ea12853f98acf32e7e65d7241ab92396.bindTooltip(
+                `<div>
+                     Libya: 8 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0d266865a6d4615b8d3beae2876506bb = L.circleMarker(
+                [49.611621, 6.131935],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.18, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_0d266865a6d4615b8d3beae2876506bb.bindTooltip(
+                `<div>
+                     Luxembourg: 9 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_effd064c2bfb0737df456ad672880d93 = L.circleMarker(
+                [5.862565, 116.137109],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.58, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_effd064c2bfb0737df456ad672880d93.bindTooltip(
+                `<div>
+                     Malaysia: 29 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dbd09229426b3a82c0e42d4d1e949517 = L.circleMarker(
+                [4.174679, 73.509354],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.02, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_dbd09229426b3a82c0e42d4d1e949517.bindTooltip(
+                `<div>
+                     Maldives: 1 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_500e817fae1e9f870f0432186ab2b6c3 = L.circleMarker(
+                [35.89779, 14.514106],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.26, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_500e817fae1e9f870f0432186ab2b6c3.bindTooltip(
+                `<div>
+                     Malta: 13 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6aa337fbce5590a65ff17e959f6ea07b = L.circleMarker(
+                [14.609856, -61.068731],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.2, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_6aa337fbce5590a65ff17e959f6ea07b.bindTooltip(
+                `<div>
+                     Martinique: 10 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_05d759da6aa3d84ffdbe61a739a4832d = L.circleMarker(
+                [22.734151, -12.467545],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.06, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_05d759da6aa3d84ffdbe61a739a4832d.bindTooltip(
+                `<div>
+                     Mauritania: 3 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f69fb87aa433655e369251cc168de0b2 = L.circleMarker(
+                [-20.337556499999998, 57.506585],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.04, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_f69fb87aa433655e369251cc168de0b2.bindTooltip(
+                `<div>
+                     Mauritius: 2 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_528848494308a00b454518c8b0bf95ae = L.circleMarker(
+                [19.371887, -99.086624],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.74, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_528848494308a00b454518c8b0bf95ae.bindTooltip(
+                `<div>
+                     Mexico: 137 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d1330b67c3e2b7d5ed4ac9647ae27ebf = L.circleMarker(
+                [28.649062999999998, -9.0846045],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.2, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_d1330b67c3e2b7d5ed4ac9647ae27ebf.bindTooltip(
+                `<div>
+                     Morocco: 10 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9c1f38a736cd73a933bfc9b939a3f114 = L.circleMarker(
+                [-23.972277, 32.983201],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_9c1f38a736cd73a933bfc9b939a3f114.bindTooltip(
+                `<div>
+                     Mozambique: 125 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b669327fc8942bde985f1a3c9eb10d5a = L.circleMarker(
+                [17.108936, 97.466667],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1.22, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_b669327fc8942bde985f1a3c9eb10d5a.bindTooltip(
+                `<div>
+                     Myanmar: 61 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a725a856742579656c01c91e575c317b = L.circleMarker(
+                [-18.623616, 17.059734],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.12, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_a725a856742579656c01c91e575c317b.bindTooltip(
+                `<div>
+                     Namibia: 106 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8025f7dd12d660f577782772c8e131fa = L.circleMarker(
+                [27.708754, 85.329498],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.18, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_8025f7dd12d660f577782772c8e131fa.bindTooltip(
+                `<div>
+                     Nepal: 9 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a9b5585017a8f6ed2e9ba3bbf1ab8486 = L.circleMarker(
+                [52.370216, 4.895168],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1.16, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_a9b5585017a8f6ed2e9ba3bbf1ab8486.bindTooltip(
+                `<div>
+                     Netherlands: 58 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dce92e13c51a47867760dee2cf0f14c7 = L.circleMarker(
+                [-22.2758, 166.458],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.56, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_dce92e13c51a47867760dee2cf0f14c7.bindTooltip(
+                `<div>
+                     New Caledonia: 28 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_acf69571863fd84ca8813dc23505a290 = L.circleMarker(
+                [-17.734818, 168.322029],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.02, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_acf69571863fd84ca8813dc23505a290.bindTooltip(
+                `<div>
+                     New Hebrides: 1 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bb813912fa62d6ce11d2a3a5465245a8 = L.circleMarker(
+                [-43.532054, 172.636225],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.08, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_bb813912fa62d6ce11d2a3a5465245a8.bindTooltip(
+                `<div>
+                     New Zealand: 4 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6df1eef8b836ac45daafbf6aa97a2797 = L.circleMarker(
+                [12.881334, -86.02984],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_6df1eef8b836ac45daafbf6aa97a2797.bindTooltip(
+                `<div>
+                     Nicaragua: 1,375 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8fc240d4ed006e752fc4007650bd87b2 = L.circleMarker(
+                [16.381473, 8.8783855],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.04, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_8fc240d4ed006e752fc4007650bd87b2.bindTooltip(
+                `<div>
+                     Niger: 2 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6fca87f6aa20a79d037819e9ffba510a = L.circleMarker(
+                [6.618911, 3.362288],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.12, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_6fca87f6aa20a79d037819e9ffba510a.bindTooltip(
+                `<div>
+                     Nigeria: 6 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f7b21d777d2cf5d7997ae5e87232cc94 = L.circleMarker(
+                [15.325443, 44.211895],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.08, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_f7b21d777d2cf5d7997ae5e87232cc94.bindTooltip(
+                `<div>
+                     North Yemen: 4 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_224001a42cf0a6558b66694bf60a09e1 = L.circleMarker(
+                [59.913869, 10.752245],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.08, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_224001a42cf0a6558b66694bf60a09e1.bindTooltip(
+                `<div>
+                     Norway: 4 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9242c5aafe300b8f054d753789acc4d9 = L.circleMarker(
+                [33.594013, 71.53743],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.18, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_9242c5aafe300b8f054d753789acc4d9.bindTooltip(
+                `<div>
+                     Pakistan: 209 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_deba38fe1eb6f9fa3f396aec6281aa09 = L.circleMarker(
+                [8.994269, -79.518792],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.76, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_deba38fe1eb6f9fa3f396aec6281aa09.bindTooltip(
+                `<div>
+                     Panama: 38 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0bbe0c23f4dfca1077274afcfb6207d2 = L.circleMarker(
+                [-6.228344, 155.476861],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.48, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_0bbe0c23f4dfca1077274afcfb6207d2.bindTooltip(
+                `<div>
+                     Papua New Guinea: 24 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_54c259349941cda6c8811e865132f6fe = L.circleMarker(
+                [-25.282773, -57.63561],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.16, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_54c259349941cda6c8811e865132f6fe.bindTooltip(
+                `<div>
+                     Paraguay: 8 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_62d8a2344c41bc66948b9d58fbddb569 = L.circleMarker(
+                [-4.225356, 15.25106],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.06, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_62d8a2344c41bc66948b9d58fbddb569.bindTooltip(
+                `<div>
+                     People's Republic of the Congo: 3 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_88a94a47fbc0fa5789d8eadb342bf2f7 = L.circleMarker(
+                [-11.967368, -76.364786],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_88a94a47fbc0fa5789d8eadb342bf2f7.bindTooltip(
+                `<div>
+                     Peru: 4,034 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7e76b535edc0ee8d56bda8fc4a72483b = L.circleMarker(
+                [14.596051, 121.057495],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_7e76b535edc0ee8d56bda8fc4a72483b.bindTooltip(
+                `<div>
+                     Philippines: 815 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_df6cc63169a1eaa1758900d990401eaa = L.circleMarker(
+                [50.666667, 19.9458],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.06, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_df6cc63169a1eaa1758900d990401eaa.bindTooltip(
+                `<div>
+                     Poland: 3 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_005134c0a5cbc491a06c80ad6110d1a1 = L.circleMarker(
+                [38.725299, -9.150036],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.64, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_005134c0a5cbc491a06c80ad6110d1a1.bindTooltip(
+                `<div>
+                     Portugal: 132 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e2270e53697b845da2b023828d554f7e = L.circleMarker(
+                [25.29161, 51.530437],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.02, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_e2270e53697b845da2b023828d554f7e.bindTooltip(
+                `<div>
+                     Qatar: 1 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_49d0366bc3ea77f207106ac6b62a51f9 = L.circleMarker(
+                [-17.828394, 31.052986],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1.16, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_49d0366bc3ea77f207106ac6b62a51f9.bindTooltip(
+                `<div>
+                     Rhodesia: 58 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_43d54fb6a6d684517b943ad287e5fdda = L.circleMarker(
+                [44.433333, 26.1],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.04, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_43d54fb6a6d684517b943ad287e5fdda.bindTooltip(
+                `<div>
+                     Romania: 2 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b2952c34e9cd3c02995e7817c07265ca = L.circleMarker(
+                [21.543155, 39.826209],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.18, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_b2952c34e9cd3c02995e7817c07265ca.bindTooltip(
+                `<div>
+                     Saudi Arabia: 9 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c01caca01de0157d37e1486805514e47 = L.circleMarker(
+                [14.764504, -17.366029],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.08, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_c01caca01de0157d37e1486805514e47.bindTooltip(
+                `<div>
+                     Senegal: 4 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a9a0a78cace3341bb5041248de50745a = L.circleMarker(
+                [-4.616858, 55.44939],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.04, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_a9a0a78cace3341bb5041248de50745a.bindTooltip(
+                `<div>
+                     Seychelles: 2 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_594ad0b79a16bddbceae603e5bad2a35 = L.circleMarker(
+                [1.27986, 103.848989],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.08, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_594ad0b79a16bddbceae603e5bad2a35.bindTooltip(
+                `<div>
+                     Singapore: 4 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b14869757ad692aa12b0906de6cbb2ae = L.circleMarker(
+                [2.059819, 45.326115],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.36, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_b14869757ad692aa12b0906de6cbb2ae.bindTooltip(
+                `<div>
+                     Somalia: 18 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_197bdeb0709d9dc80baf51e9abd556eb = L.circleMarker(
+                [-26.3004465, 28.033232],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_197bdeb0709d9dc80baf51e9abd556eb.bindTooltip(
+                `<div>
+                     South Africa: 992 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3967e8ccde6c2f2048d6fa3ffe74ed8f = L.circleMarker(
+                [36.4804835, 126.977969],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.28, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_3967e8ccde6c2f2048d6fa3ffe74ed8f.bindTooltip(
+                `<div>
+                     South Korea: 14 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a27875e5bb2963d5bc782e29db6479c0 = L.circleMarker(
+                [12.825647, 44.846416],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.02, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_a27875e5bb2963d5bc782e29db6479c0.bindTooltip(
+                `<div>
+                     South Yemen: 1 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_68f29a33d97a84c86d910641fbb4365a = L.circleMarker(
+                [43.00732, 40.989151],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.16, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_68f29a33d97a84c86d910641fbb4365a.bindTooltip(
+                `<div>
+                     Soviet Union: 8 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a43a3e3f31442d9ab98d2c91b35a4ff4 = L.circleMarker(
+                [43.036248, -2.685667],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_a43a3e3f31442d9ab98d2c91b35a4ff4.bindTooltip(
+                `<div>
+                     Spain: 2,204 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4c9b8fd26950887a0c04b9b6af53d506 = L.circleMarker(
+                [7.488566, 80.462876],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_4c9b8fd26950887a0c04b9b6af53d506.bindTooltip(
+                `<div>
+                     Sri Lanka: 1,253 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4e8538d5e5f8de67caa5ee29bb4eb09e = L.circleMarker(
+                [14.034878, 32.529136],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.66, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_4e8538d5e5f8de67caa5ee29bb4eb09e.bindTooltip(
+                `<div>
+                     Sudan: 33 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_38433419e2c91f79c66873bac86fe8f6 = L.circleMarker(
+                [5.616667, -54.997046],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.94, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_38433419e2c91f79c66873bac86fe8f6.bindTooltip(
+                `<div>
+                     Suriname: 47 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_748c63dadbe88ca8e2616838a11f7a7d = L.circleMarker(
+                [-26.4143405, 31.259931],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.08, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_748c63dadbe88ca8e2616838a11f7a7d.bindTooltip(
+                `<div>
+                     Swaziland: 4 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_acf573643b273ab77f4020166dbd6c82 = L.circleMarker(
+                [59.332788, 18.064488],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.28, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_acf573643b273ab77f4020166dbd6c82.bindTooltip(
+                `<div>
+                     Sweden: 14 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_81f1763245463deb62dd07a932a2c823 = L.circleMarker(
+                [46.947922, 7.444608],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1.48, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_81f1763245463deb62dd07a932a2c823.bindTooltip(
+                `<div>
+                     Switzerland: 74 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8ee0010f5a75e2af3a93fd6b833affa4 = L.circleMarker(
+                [36.201721, 37.14352],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2.78, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_8ee0010f5a75e2af3a93fd6b833affa4.bindTooltip(
+                `<div>
+                     Syria: 139 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_acbb6fbfa1e38c4e7cd9d637944ba52e = L.circleMarker(
+                [24.337204, 120.571582],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.04, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_acbb6fbfa1e38c4e7cd9d637944ba52e.bindTooltip(
+                `<div>
+                     Taiwan: 2 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bae995fdcd0cbbe4a5f4a1d665c986c7 = L.circleMarker(
+                [-6.813546, 39.239418],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.02, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_bae995fdcd0cbbe4a5f4a1d665c986c7.bindTooltip(
+                `<div>
+                     Tanzania: 1 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a65c6675e5fda8e9ab82e8a4a835df27 = L.circleMarker(
+                [13.678221, 100.560852],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1.82, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_a65c6675e5fda8e9ab82e8a4a835df27.bindTooltip(
+                `<div>
+                     Thailand: 91 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_063209c58576b503081cd179b37963d4 = L.circleMarker(
+                [6.172553, 1.231572],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.06, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_063209c58576b503081cd179b37963d4.bindTooltip(
+                `<div>
+                     Togo: 3 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_985bbcd4015a9d3953ff56e27d94d626 = L.circleMarker(
+                [10.666667, -61.516667],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.1, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_985bbcd4015a9d3953ff56e27d94d626.bindTooltip(
+                `<div>
+                     Trinidad and Tobago: 5 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_94389c8a5f8f0482eb0bfc45eb0d4473 = L.circleMarker(
+                [35.860776, 10.387861000000001],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.16, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_94389c8a5f8f0482eb0bfc45eb0d4473.bindTooltip(
+                `<div>
+                     Tunisia: 8 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ca02c301036fe969298f48d5901d9f71 = L.circleMarker(
+                [39.930771, 32.76754],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_ca02c301036fe969298f48d5901d9f71.bindTooltip(
+                `<div>
+                     Turkey: 790 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_49931b26a8776a7f85b87dc87f1fc479 = L.circleMarker(
+                [0.354865, 32.580224],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1.54, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_49931b26a8776a7f85b87dc87f1fc479.bindTooltip(
+                `<div>
+                     Uganda: 77 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_02fd798838c74de213f2e18f77e068f7 = L.circleMarker(
+                [25.1927865, 55.18058],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.24, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_02fd798838c74de213f2e18f77e068f7.bindTooltip(
+                `<div>
+                     United Arab Emirates: 12 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_28c7714c3ca57976727bf54424ade341 = L.circleMarker(
+                [54.607712, -5.95621],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_28c7714c3ca57976727bf54424ade341.bindTooltip(
+                `<div>
+                     United Kingdom: 2,954 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6d3737d6b14ab335359d1bbc82241f60 = L.circleMarker(
+                [38.908642, -80.277857],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_6d3737d6b14ab335359d1bbc82241f60.bindTooltip(
+                `<div>
+                     United States: 1,991 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f748c41c569532b6ef8447a58107f5ea = L.circleMarker(
+                [-34.891151, -56.187214],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1.02, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_f748c41c569532b6ef8447a58107f5ea.bindTooltip(
+                `<div>
+                     Uruguay: 51 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7ef6a7ca7b7c6449ec9aa9e22a24d3a4 = L.circleMarker(
+                [41.902887, 12.453553],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.02, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_7ef6a7ca7b7c6449ec9aa9e22a24d3a4.bindTooltip(
+                `<div>
+                     Vatican City: 1 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0dab7f1b912d4e0dcc011536477835b7 = L.circleMarker(
+                [10.301637, -66.962128],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1.94, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_0dab7f1b912d4e0dcc011536477835b7.bindTooltip(
+                `<div>
+                     Venezuela: 97 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4bc7cd927f7117ff4944c7a7bdadf3e0 = L.circleMarker(
+                [31.716644, 35.114631],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.86, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_4bc7cd927f7117ff4944c7a7bdadf3e0.bindTooltip(
+                `<div>
+                     West Bank and Gaza Strip: 393 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_92d429e7913042d62028594909f64752 = L.circleMarker(
+                [50.732674, 8.680285],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.38, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_92d429e7913042d62028594909f64752.bindTooltip(
+                `<div>
+                     West Germany (FRG): 519 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_899375cd04d66af7332d0b53a5258330 = L.circleMarker(
+                [27.153611, -13.203333],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.02, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_899375cd04d66af7332d0b53a5258330.bindTooltip(
+                `<div>
+                     Western Sahara: 1 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_be8699204e5e40a43296bd0284c71ddf = L.circleMarker(
+                [44.818611, 20.468056],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.22, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_be8699204e5e40a43296bd0284c71ddf.bindTooltip(
+                `<div>
+                     Yugoslavia: 11 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d3b49d89f94b0f7f820bc2494cfa7c47 = L.circleMarker(
+                [-4.389166, 15.33762],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.18, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_d3b49d89f94b0f7f820bc2494cfa7c47.bindTooltip(
+                `<div>
+                     Zaire: 9 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5c02e0d529cf35bab8127975ba5689e6 = L.circleMarker(
+                [-15.415393, 28.284354],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 0.58, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_5c02e0d529cf35bab8127975ba5689e6.bindTooltip(
+                `<div>
+                     Zambia: 29 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_12d5904d8cfdd0410b27f47429042980 = L.circleMarker(
+                [-18.533157, 30.838409],
+                {"bubblingMouseEvents": true, "color": "#4A90D9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4A90D9", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1.14, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_3919e92a45d719aaa9925c0a03feedde);
+        
+    
+            circle_marker_12d5904d8cfdd0410b27f47429042980.bindTooltip(
+                `<div>
+                     Zimbabwe: 57 attacks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            marker_cluster_3919e92a45d719aaa9925c0a03feedde.addTo(map_008b17b085cc7f49779638adbea15c23);
+        
+    
+            var layer_control_390d01417b8e901d0a43f14b83b995e1_layers = {
+                base_layers : {
+                    "https://server.arcgisonline.com/arcgis/rest/services/world_street_map/mapserver/tile/{z}/{y}/{x}" : tile_layer_e52d4635448471e16b7972c7b19bd982,
+                },
+                overlays :  {
+                    "macro_element_4cb7b41bb2bbc6c0478dada60eb5f0a7" : heat_map_4cb7b41bb2bbc6c0478dada60eb5f0a7,
+                    "Attack Clusters" : marker_cluster_3919e92a45d719aaa9925c0a03feedde,
+                },
+            };
+            let layer_control_390d01417b8e901d0a43f14b83b995e1 = L.control.layers(
+                layer_control_390d01417b8e901d0a43f14b83b995e1_layers.base_layers,
+                layer_control_390d01417b8e901d0a43f14b83b995e1_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_008b17b085cc7f49779638adbea15c23);
+
+        
+    
+            tile_layer_e52d4635448471e16b7972c7b19bd982.addTo(map_008b17b085cc7f49779638adbea15c23);
+        
+    
+            heat_map_4cb7b41bb2bbc6c0478dada60eb5f0a7.addTo(map_008b17b085cc7f49779638adbea15c23);
+        
+    
+            marker_cluster_3919e92a45d719aaa9925c0a03feedde.addTo(map_008b17b085cc7f49779638adbea15c23);
+        
+</script>
+</html>

@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>50 Years of Terror — The Closing Arc</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #0b0d11;
+  --surface:   #111318;
+  --surface2:  #181c24;
+  --border:    rgba(255,255,255,0.07);
+  --primary:   #c0392b;
+  --secondary: #e67e22;
+  --gold:      #d4a843;
+  --act1:      #4a90a4;
+  --act2:      #7b68ee;
+  --act3:      #c0392b;
+  --act4:      #e67e22;
+  --text:      #ede8df;
+  --muted:     #5a6072;
+  --dimmed:    #2a2f3d;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans', sans-serif;
+  width: 960px;
+  margin: 0 auto;
+  padding: 0 0 60px;
+}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+/* ── MASTHEAD ── */
+.masthead {
+  padding: 52px 60px 40px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.masthead::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.pill {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid var(--muted);
+  color: var(--muted);
+  border-radius: 2px;
+}
+
+.pill.red { border-color: var(--primary); color: var(--primary); }
+
+.rule { flex: 1; height: 1px; background: var(--dimmed); }
+
+.headline {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 96px;
+  letter-spacing: 0.04em;
+  line-height: 0.92;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.headline em {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  color: var(--primary);
+}
+
+.deck {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+/* ── TRAJECTORY ANSWER ── */
+.trajectory-banner {
+  margin: 0 60px;
+  padding: 24px 32px;
+  background: var(--surface);
+  border-left: 3px solid var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-top: 36px;
+}
+
+.traj-q {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.traj-a {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px;
+  color: var(--text);
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.traj-a strong { font-style: normal; color: var(--secondary); }
+
+.traj-divider { width: 1px; height: 48px; background: var(--dimmed); flex-shrink: 0; }
+
+.traj-stat {
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.traj-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.traj-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+/* ── SECTION HEADERS ── */
+.section {
+  margin: 48px 60px 0;
+}
+
+.section-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--dimmed);
+}
+
+/* ── ACT TIMELINE STRIP ── */
+.acts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+
+.act-card {
+  background: var(--surface);
+  padding: 20px 18px 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.act-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+
+.act-card.a1::before { background: var(--act1); }
+.act-card.a2::before { background: var(--act2); }
+.act-card.a3::before { background: var(--act3); }
+.act-card.a4::before { background: var(--act4); }
+
+.act-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  margin-bottom: 4px;
+}
+.act-card.a1 .act-num { color: var(--act1); }
+.act-card.a2 .act-num { color: var(--act2); }
+.act-card.a3 .act-num { color: var(--act3); }
+.act-card.a4 .act-num { color: var(--act4); }
+
+.act-years {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.act-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.act-deaths {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.act-card.a1 .act-deaths { color: var(--act1); }
+.act-card.a2 .act-deaths { color: var(--act2); }
+.act-card.a3 .act-deaths { color: var(--act3); }
+.act-card.a4 .act-deaths { color: var(--act4); }
+
+.act-deaths-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.act-finding {
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(237,232,223,0.6);
+  font-weight: 300;
+}
+
+/* Spark bar */
+.spark-bar {
+  height: 3px;
+  background: var(--dimmed);
+  margin: 10px 0 12px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.spark-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.act-card.a1 .spark-fill { background: var(--act1); }
+.act-card.a2 .spark-fill { background: var(--act2); }
+.act-card.a3 .spark-fill { background: var(--act3); }
+.act-card.a4 .spark-fill { background: var(--act4); }
+
+/* ── VERDICT SECTION ── */
+.verdict-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.verdict-half {
+  background: var(--surface);
+  padding: 28px 28px 32px;
+}
+
+.verdict-half.safer {
+  border-top: 2px solid #2ecc71;
+}
+
+.verdict-half.dangerous {
+  border-top: 2px solid var(--secondary);
+}
+
+.verdict-heading {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.verdict-half.safer .verdict-heading { color: #2ecc71; }
+.verdict-half.dangerous .verdict-heading { color: var(--secondary); }
+
+.verdict-sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 22px;
+  font-weight: 300;
+}
+
+.verdict-item {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 16px;
+  align-items: flex-start;
+}
+
+.verdict-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 13px;
+  margin-top: 1px;
+}
+
+.safer .verdict-icon { background: rgba(46,204,113,0.12); }
+.dangerous .verdict-icon { background: rgba(230,126,34,0.12); }
+
+.verdict-text strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.verdict-text span {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+/* ── FINAL ANSWER ── */
+.final-answer {
+  margin: 2px 0 0;
+  background: linear-gradient(135deg, #0f1218 0%, #141820 100%);
+  border: 1px solid var(--border);
+  padding: 40px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.final-answer::before {
+  content: '"';
+  font-family: 'DM Serif Display', serif;
+  font-size: 280px;
+  color: rgba(192,57,43,0.04);
+  position: absolute;
+  top: -60px;
+  left: 20px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.final-q {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.final-text {
+  font-family: 'DM Serif Display', serif;
+  font-size: 36px;
+  line-height: 1.4;
+  color: var(--text);
+  max-width: 760px;
+  position: relative;
+}
+
+.final-text em { color: var(--primary); font-style: italic; }
+.final-text strong { color: var(--secondary); font-style: normal; }
+
+.final-footnote {
+  margin-top: 20px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+/* ── KEY STATS ROW ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+}
+
+.stat-box {
+  background: var(--surface);
+  padding: 18px 16px 20px;
+  text-align: center;
+}
+
+.stat-n {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 44px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.stat-n.red   { color: var(--primary); }
+.stat-n.amber { color: var(--secondary); }
+.stat-n.gold  { color: var(--gold); }
+.stat-n.blue  { color: var(--act1); }
+.stat-n.purple{ color: var(--act2); }
+
+.stat-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* ── GEOGRAPHY SHIFT ── */
+.geo-shift {
+  display: grid;
+  grid-template-columns: 1fr 40px 1fr;
+  gap: 0;
+  align-items: center;
+}
+
+.geo-col {
+  background: var(--surface);
+  padding: 24px 22px;
+}
+
+.geo-col.left { text-align: right; }
+.geo-col.right { text-align: left; }
+
+.geo-arrow {
+  background: var(--surface2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.geo-era {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.geo-region {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.geo-col.left .geo-region { justify-content: flex-end; }
+
+.geo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.geo-desc {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+/* ── SEPARATOR ── */
+.sep {
+  margin: 0 60px;
+  height: 1px;
+  background: var(--dimmed);
+  margin-top: 36px;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.masthead, .trajectory-banner, .section, .stats-row, .acts-grid,
+.verdict-grid, .final-answer {
+  animation: fadeUp 0.5s ease both;
+}
+
+.section { animation-delay: 0.05s; }
+.stats-row { animation-delay: 0.1s; }
+.acts-grid { animation-delay: 0.15s; }
+.verdict-grid { animation-delay: 0.2s; }
+.final-answer { animation-delay: 0.25s; }
+</style>
+</head>
+<body>
+
+<!-- ── MASTHEAD ── -->
+<div class="masthead">
+  <div class="label-row">
+    <div class="pill red" style="font-size: 20px;">50-Year Arc</div>
+    <div class="pill"style="font-size: 20px;">Global Terrorism Database 1970–2020</div>
+    <div class="rule"></div>
+  </div>
+  <div class="headline">The World Did Not<br>Become <em>Safer.</em><br>It Became Different.</div>
+  <div class="deck"style="font-size: 18px;">
+    Five decades. Four acts.
+    This is what 220,000+ terrorist incidents across 180+ countries and across half a century, actually tell us.
+  </div>
+</div>
+
+<!-- ── TRAJECTORY BANNER ── -->
+<div class="trajectory-banner">
+  <div>
+    <div class="traj-q"style="font-size: 11px;">What is the overall trajectory over terrorism?</div>
+    <div class="traj-a">Not cyclical. Not linear growth.<br><strong>Peak-and-decline</strong> with redistribution.</div>
+  </div>
+  <div class="traj-divider"></div>
+  <div class="traj-stat">
+    <div class="traj-num">2014</div>
+    <div class="traj-label"style="font-size: 11px;">Year of peak deaths</div>
+  </div>
+  <div class="traj-divider"></div>
+  <div class="traj-stat">
+    <div class="traj-num">17,677</div>
+    <div class="traj-label" style="font-size: 11px;">Deaths at apex</div>
+  </div>
+  <div class="traj-divider"></div>
+  <div class="traj-stat">
+    <div class="traj-num">−59%</div>
+    <div class="traj-label" style="font-size: 11px;">Deaths by 2020 vs peak</div>
+  </div>
+</div>
+
+<!-- ── KEY STATS ── -->
+<div class="section">
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-n red">~220K</div>
+      <div class="stat-label"style="font-size: 11px;">Total incidents<br>recorded</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-n amber">~180K</div>
+      <div class="stat-label"style="font-size: 11px;">Total deaths<br>attributed</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-n gold">45%</div>
+      <div class="stat-label"style="font-size: 11px;">Attacks using<br>explosives</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-n blue">3</div>
+      <div class="stat-label">Countries held 50%<br>of attacks (2007–2013)</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-n purple">1</div>
+      <div class="stat-label">Major group<br>fully defeated (LTTE)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOUR ACTS ── -->
+<div class="section">
+  <div class="acts-grid">
+
+    <div class="act-card a1">
+      <div class="act-num">Act I</div>
+      <div class="act-years">1970–89</div>
+      <div class="act-name">The Ideological Era</div>
+      <div class="act-deaths">~47K</div>
+      <div class="act-deaths-label">Est. deaths</div>
+      <div class="spark-bar"><div class="spark-fill" style="width:27%"></div></div>
+      <div class="act-finding">
+        Terrorism <strong>compounded</strong>, not cycled. Each decade raised the floor. Bombs dominated — cheap, deniable, scalable. Violence was a Western problem only on paper; South Asia burned just as hot.
+      </div>
+    </div>
+
+    <div class="act-card a2">
+      <div class="act-num">Act II</div>
+      <div class="act-years">1990–00</div>
+      <div class="act-name">Post-Cold War Drift</div>
+      <div class="act-deaths">~41K</div>
+      <div class="act-deaths-label">Est. deaths</div>
+      <div class="spark-bar"><div class="spark-fill" style="width:23%"></div></div>
+      <div class="act-finding">
+        Attacks <strong>fell</strong>, but deaths per attack rose sharply in 1997–98. The old guard collapsed; the replacement hadn't shown up yet. It looked like calm. It was a loading screen.
+      </div>
+    </div>
+
+    <div class="act-card a3">
+      <div class="act-num">Act III</div>
+      <div class="act-years">2001–14</div>
+      <div class="act-name">Age of Mass Casualty</div>
+      <div class="act-deaths">~60K</div>
+      <div class="act-deaths-label">Est. deaths</div>
+      <div class="spark-bar"><div class="spark-fill" style="width:100%"></div></div>
+      <div class="act-finding">
+        The deadliest era <strong>by volume</strong>, not by incident. 16,000 attacks in 2014 alone. But 55% concentrated in 4 countries — not a global epidemic. A handful of wars, aggregated into a single statistic.
+      </div>
+    </div>
+
+    <div class="act-card a4">
+      <div class="act-num">Act IV</div>
+      <div class="act-years">2015–20</div>
+      <div class="act-name">Fragmentation</div>
+      <div class="act-deaths">~58K</div>
+      <div class="act-deaths-label">Est. deaths</div>
+      <div class="spark-bar"><div class="spark-fill" style="width:56%"></div></div>
+      <div class="act-finding">
+        Attacks <strong>halved</strong>. Deaths fell. But Sub-Saharan Africa absorbed more. The Sahel darkened as the Middle East faded. Violence didn't end but it found new hosts.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── GEOGRAPHY SHIFT ── -->
+<div class="section">
+  <div class="section-label">The Geographic Shift — Where Violence Lived, Then and Now</div>
+  <div class="geo-shift">
+    <div class="geo-col left">
+      <div class="geo-era">1970s – 1990s</div>
+      <div class="geo-region">
+        Western Europe <div class="geo-dot" style="background:#4a90a4"></div>
+      </div>
+      <div class="geo-desc">IRA, Red Brigades, ETA. High frequency, low lethality. Bombs as political speech.</div>
+      <div class="geo-region">
+        Latin America <div class="geo-dot" style="background:#2ecc71"></div>
+      </div>
+      <div class="geo-desc">Shining Path, FARC, FMLN. Cold War proxy conflicts driving the volume.</div>
+      <div class="geo-region">
+        Middle East <div class="geo-dot" style="background:#c0392b"></div>
+      </div>
+      <div class="geo-desc">Fewer attacks — but the highest casualty events all traced back here.</div>
+    </div>
+    <div class="geo-arrow">→</div>
+    <div class="geo-col right">
+      <div class="geo-era">2001 – 2020</div>
+      <div class="geo-region">
+        <div class="geo-dot" style="background:#c0392b"></div> Iraq / Syria
+      </div>
+      <div class="geo-desc">ISIL's brief, explosive dominance. 5,384 deaths in Iraq in 2014 alone. Fading by 2018.</div>
+      <div class="geo-region">
+        <div class="geo-dot" style="background:#f1c40f"></div> South Asia
+      </div>
+      <div class="geo-desc">Taliban, TTP, persistent insurgency. Structural grievances that military operations cannot resolve.</div>
+      <div class="geo-region">
+        <div class="geo-dot" style="background:#e67e22"></div> Sub-Saharan Africa
+      </div>
+      <div class="geo-desc">The Act IV story. Al-Shabaab and Boko Haram survived the ISIL era. The Sahel is the new epicenter.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SAFER VS DIFFERENTLY DANGEROUS ── -->
+<div class="section">
+  <div class="section-label"style="font-size: 22px;">The Verdict</div>
+  <div class="verdict-grid">
+
+    <div class="verdict-half safer">
+      <div class="verdict-heading">Evidence for Safer</div>
+      <div class="verdict-sub">Metrics that genuinely improved from 2014 peak</div>
+
+      <div class="verdict-item">
+        <div class="verdict-icon">↓</div>
+        <div class="verdict-text">
+          <strong>Global attack counts halved</strong>
+          <span>From 16,000+ attacks in 2014 to ~8,000 by 2020. The apex of volume-driven terrorism is behind us.</span>
+        </div>
+      </div>
+
+      <div class="verdict-item">
+        <div class="verdict-icon">↓</div>
+        <div class="verdict-text">
+          <strong>Total deaths fell 59% from peak</strong>
+          <span>17,677 deaths in 2014. 7,251 in 2020. A real, significant decline in the human cost.</span>
+        </div>
+      </div>
+
+      <div class="verdict-item">
+        <div class="verdict-icon">↓</div>
+        <div class="verdict-text">
+          <strong>ISIL dismantled as a territorial force</strong>
+          <span>The group that produced 1,251 attacks in 2014 alone was broken by 2018. The most acute threat of the prior decade is gone.</span>
+        </div>
+      </div>
+
+      <div class="verdict-item">
+        <div class="verdict-icon">↓</div>
+        <div class="verdict-text">
+          <strong>Western Europe no longer a primary theatre</strong>
+          <span>Deaths in Western Europe dropped from Cold War highs to near zero. The IRA, Red Brigades, and ETA are history.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="verdict-half dangerous">
+      <div class="verdict-heading">Evidence for Differently Dangerous</div>
+      <div class="verdict-sub">Metrics that complicate the narrative of progress</div>
+
+      <div class="verdict-item">
+        <div class="verdict-icon">→</div>
+        <div class="verdict-text">
+          <strong>Violence redistributed, not eliminated</strong>
+          <span>The Middle East faded; Sub-Saharan Africa darkened. The Sahel is now where the highest concentration of active terrorism lives.</span>
+        </div>
+      </div>
+
+      <div class="verdict-item">
+        <div class="verdict-icon">→</div>
+        <div class="verdict-text">
+          <strong>Al-Shabaab and Boko Haram are still escalating</strong>
+          <span>Neither was defeated. Both survived the collapse of ISIL's era and are the primary carriers of organized violence in 2020.</span>
+        </div>
+      </div>
+
+      <div class="verdict-item">
+        <div class="verdict-icon">→</div>
+        <div class="verdict-text">
+          <strong>Attacks are cheaper and harder to attribute</strong>
+          <span>Organizational weakening shifted tactics toward armed assaults — no supply chain needed. By 2014, 65% of attacks had no confirmed perpetrator.</span>
+        </div>
+      </div>
+
+      <div class="verdict-item">
+        <div class="verdict-icon">→</div>
+        <div class="verdict-text">
+          <strong>Structural insurgencies are unresolved</strong>
+          <span>The Taliban, PKK, CPI-Maoist, and NPA have all been active for 14+ years with no collapse in sight. The long tail of terrorism feeds on grievances that outlast any military campaign.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── FINAL ANSWER ── -->
+<div class="section" style="margin-bottom:2px">
+</div>
+<div class="final-answer">
+  <div class="final-q"style="font-size: 16px;">Has the world become safer or just differently dangerous?</div>
+  <div class="final-text">
+    Both — and the distinction matters. The <em>volume</em> of terrorism peaked in 2014 and is genuinely declining.
+    But the <em>geography</em> of suffering has shifted south and east, concentrating in places the world watches less closely.
+    <strong>Fewer people are dying. But the dying is harder to see and be aware of.</strong>
+  </div>
+  <div class="final-footnote">
+    Source: Global Terrorism Database (GTD), 1970–2021 · START, University of Maryland ·
+    Analysis across Acts I–IV, 1970–2020
+  </div>
+</div>
+
+</body>
+</html>
