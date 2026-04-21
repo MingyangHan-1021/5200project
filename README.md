@@ -8,10 +8,10 @@ This project uses the **Global Terrorism Database (GTD)** — 214,000+ incidents
 
 | Act | Period | Title |
 |-----|--------|-------|
-| I | 1970–1989 | The Ideological Era |
-| II | 1990–2000 | Post-Cold War Drift |
-| III | 2001–2014 | Age of Mass Casualty |
-| IV | 2015–2020 | Fragmentation |
+| I | 1970–1989 | The Birth of Modern Terrorism |
+| II | 1990–2000 | The Quiet Before the Storm |
+| III | 2001–2014 | The Age of Mass Casualty |
+| IV | 2015–2020 | The New Landscape |
 
 ## Live Project
 
