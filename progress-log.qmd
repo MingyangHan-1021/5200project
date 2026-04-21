@@ -1,0 +1,58 @@
+---
+title: "Progress log"
+---
+
+Track progress and keep a log of member contributions to the project
+
+**Weekly project contribution log:**
+
+**02-24-2026** Formed the team.
+
+**02-25-2026** First discussion and determined the topic.
+
+**02-25-2026** Found the datasets.
+
+**03-02-2026** Established project documentation (google docs).
+
+**03-04-2026** Designed the project's basic structure.
+
+**03-08-2026** Determined the website structure.
+
+**03-11-2026** Created the Quarto folder.
+
+**03-22-2026** Initial code attempts; determined the website rendering and build methods.
+
+**03-24-2026** Mingyang Han completed the analysis and content for Act 1.
+
+**03-30-2026** Mingyang Han completed the analysis and content for Act 2.
+
+**04-01-2026** Sebastian completed the analysis and content for Act 3.
+
+**04-02-2026** Ishika finished Act 4 and the Closing Frame.
+
+**04-07-2026** Sebastian implemented the web structure and styling for the Act 1 section.
+
+**04-10-2026** Mingyang constructed the webpages for Act 2 with Sebastian's established design patterns.
+
+**04-12-2026** Sebastian integrated the web components of the first three sections into a unified narrative structure.
+
+**04-13-2026** Decide to participate in the presentation.
+
+**04-19-2026** We have created the first version of the website for presentation.
+
+**04-20-2026** Perfect presentation.
+
+**04-24-2026** Final version
+
+**04-25-2026** upload all files to Github and host on the georgetown domain
+
+
+
+
+
+
+
+
+
+
+
