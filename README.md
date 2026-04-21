@@ -67,7 +67,7 @@ The project features interactive Plotly charts including:
 
 ## Team
 
-<!-- Add team member names here -->
+Ishika, Mingyang, Sebastian
 
 ## Acknowledgments
 
