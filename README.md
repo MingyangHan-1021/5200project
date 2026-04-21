@@ -1,15 +1,74 @@
-# Project-Repo
+# 50 Years of Terror
 
-This is a place to share your project with the instructional team, it's primary purpose is to facilitate file and code sharing.
+A data-driven narrative through five decades of global terrorism, from the first hijackings of 1970 to the fragmented violence of 2021.
 
-You can just dump the final version of your project here, so that the instructional team can see it. Don't worry about the number of commits, or the commit history, i.e. having a single commit is fine. We won't be including commit frequency in the grading rubric.
+## Overview
 
-DONT ADD DATA TO THE CLOUD REPO! MAKE SURE TO INLCUDE DATA IN .gitignore
+This project uses the **Global Terrorism Database (GTD)** — 214,000+ incidents across 180+ countries — to tell the story of how political violence evolved over half a century. The narrative is structured in four acts, each defined by shifts visible in the data itself.
 
-FYI: DO NOT OPEN MERGE REQUESTS OR PUSH INTO THE MAIN PROJECT REPO
+| Act | Period | Title |
+|-----|--------|-------|
+| I | 1970–1989 | The Ideological Era |
+| II | 1990–2000 | Post-Cold War Drift |
+| III | 2001–2014 | Age of Mass Casualty |
+| IV | 2015–2020 | Fragmentation |
 
-GitHub Classroom recently changed its project setup workflow. Instead of creating isolated template-based repos for each group, it now creates forked repos, where each group’s project repo is a fork of a central "main" repository. I generally feel this is a bad idea, but it is what it is.
+## Live Project
 
-Please do not open or accept merge requests into the main project repository, or clone or push to this repository.
+Open `Final Project.html` in a browser to view the full scrollytelling experience.
 
-Work only in your group’s forked repo (e.g., project-x) Never push, clone, or merge into the main repo. Don’t open or accept pull requests into the main repo
+## Project Structure
+
+```
+├── Final Projects.html         # Main scrollytelling page
+├── theme.py                    # Plotly theme config (colors, layout)
+├── charts/
+│   ├── act1_*.html             # Act I interactive charts
+│   ├── act2_*.html             # Act II interactive charts
+│   ├── act3_*.html             # Act III interactive charts
+│   ├── act4_*.html             # Act IV interactive charts
+│   ├── act4_closing_infographic.html
+│   └── dashboard.html          # Linked-view interactive dashboard
+├── images/                     # Editorial photographs per act
+├── notebooks/
+│   ├── act1.ipynb
+│   ├── act2.ipynb
+│   ├── act3.ipynb
+│   ├── act4.ipynb
+│   └── dashboard.ipynb
+├── llm_usage.pdf               # LLM usage log
+└── progress_log.pdf            # Progress log
+```
+
+## Data Source
+
+**Global Terrorism Database (GTD)**
+National Consortium for the Study of Terrorism and Responses to Terrorism (START), University of Maryland.
+Coverage: 1970–2021 | 214,666 incidents | 135 variables
+
+## Visualizations
+
+The project features interactive Plotly charts including:
+
+- Frequency line charts with annotated phases
+- Treemaps of attack types and weapon usage
+- Choropleth maps showing geographic shifts
+- Sankey diagrams of regional violence flow
+- Heatmaps of organization lifecycles
+- Slope charts of casualty redistribution
+- A linked-view dashboard (timeline + region breakdown)
+
+## Tech Stack
+
+- **Narrative**: HTML, CSS (custom dark theme with CSS variables)
+- **Charts**: Python, Plotly, Pandas, NumPy
+- **Dashboard**: Plotly JS (standalone linked-view)
+- **Data Processing**: Jupyter Notebooks
+
+## Team
+
+<!-- Add team member names here -->
+
+## Acknowledgments
+
+Data provided by START, University of Maryland. This project was created for academic purposes.
